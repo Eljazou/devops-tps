@@ -1,0 +1,152 @@
+$ docker manifest inspect abdessamademsi/nginx-perso:1.0
+no such manifest: docker.io/abdessamademsi/nginx-perso:1.0
+[code de sortie : 1]
+
+$ docker tag nginx-perso:1.0 abdessamademsi/nginx-perso:1.0
+[code de sortie : 0]
+
+$ docker push abdessamademsi/nginx-perso:1.0
+The push refers to repository [docker.io/abdessamademsi/nginx-perso]
+881fc932939e: Waiting
+430378e043df: Waiting
+a9c6fa43bf1a: Waiting
+f4ebd0cf1851: Waiting
+f4ebd0cf1851: Waiting
+881fc932939e: Waiting
+430378e043df: Waiting
+a9c6fa43bf1a: Waiting
+a9c6fa43bf1a: Waiting
+f4ebd0cf1851: Waiting
+881fc932939e: Waiting
+430378e043df: Waiting
+f4ebd0cf1851: Waiting
+881fc932939e: Waiting
+430378e043df: Waiting
+a9c6fa43bf1a: Waiting
+430378e043df: Waiting
+a9c6fa43bf1a: Waiting
+f4ebd0cf1851: Waiting
+881fc932939e: Waiting
+a9c6fa43bf1a: Waiting
+f4ebd0cf1851: Waiting
+881fc932939e: Waiting
+430378e043df: Waiting
+f4ebd0cf1851: Waiting
+881fc932939e: Waiting
+430378e043df: Waiting
+a9c6fa43bf1a: Waiting
+430378e043df: Waiting
+a9c6fa43bf1a: Waiting
+f4ebd0cf1851: Waiting
+881fc932939e: Waiting
+f4ebd0cf1851: Waiting
+881fc932939e: Waiting
+430378e043df: Waiting
+a9c6fa43bf1a: Waiting
+f4ebd0cf1851: Waiting
+881fc932939e: Waiting
+430378e043df: Waiting
+a9c6fa43bf1a: Waiting
+430378e043df: Waiting
+a9c6fa43bf1a: Waiting
+f4ebd0cf1851: Waiting
+881fc932939e: Waiting
+f4ebd0cf1851: Waiting
+881fc932939e: Waiting
+430378e043df: Waiting
+a9c6fa43bf1a: Waiting
+881fc932939e: Waiting
+430378e043df: Mounted from library/nginx
+a9c6fa43bf1a: Waiting
+d72716520005: Waiting
+f4ebd0cf1851: Waiting
+881fc932939e: Mounted from library/nginx
+efd59dbee6cb: Waiting
+a9c6fa43bf1a: Waiting
+d72716520005: Waiting
+1dbf173d44d8: Waiting
+f4ebd0cf1851: Mounted from library/nginx
+efd59dbee6cb: Waiting
+a9c6fa43bf1a: Mounted from library/nginx
+d72716520005: Waiting
+1dbf173d44d8: Waiting
+2059805b74b5: Waiting
+d72716520005: Waiting
+1dbf173d44d8: Waiting
+2059805b74b5: Waiting
+efd59dbee6cb: Waiting
+2059805b74b5: Waiting
+b789d5f33710: Waiting
+efd59dbee6cb: Mounted from library/nginx
+d72716520005: Mounted from library/nginx
+1dbf173d44d8: Waiting
+2059805b74b5: Mounted from library/nginx
+b789d5f33710: Waiting
+1dbf173d44d8: Mounted from library/nginx
+b789d5f33710: Waiting
+b789d5f33710: Pushed
+1.0: digest: sha256:dd5d633c3d164d2f7c50fcf1562d4eb7147aa385ddfc71e6e771dbcf563633a6 size: 2255
+[code de sortie : 0]
+
+$ docker manifest inspect abdessamademsi/nginx-perso:1.0
+{
+	"mediaType": "application/vnd.oci.image.manifest.v1+json",
+	"schemaVersion": 2,
+	"config": {
+		"mediaType": "application/vnd.oci.image.config.v1+json",
+		"digest": "sha256:e1da7e02bc4f3ad87bd434e89964bde2a59dfa72962bcf9b59af64de9369b1ef",
+		"size": 12600
+	},
+	"layers": [
+		{
+			"mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+			"digest": "sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17",
+			"size": 3853673
+		},
+		{
+			"mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+			"digest": "sha256:430378e043dfc6bdc0ed06a7621ef1ab1192a95592922e1628f76e02c31b6430",
+			"size": 4422386
+		},
+		{
+			"mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+			"digest": "sha256:a9c6fa43bf1ae56f54dbccd12b96f0a67371ae28159b4ae608383c15b00bd236",
+			"size": 629
+		},
+		{
+			"mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+			"digest": "sha256:f4ebd0cf185181b4c5416519ddb686fae01a555cfb150abdf52c959722acd366",
+			"size": 964
+		},
+		{
+			"mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+			"digest": "sha256:d72716520005da427f2d4eb2a1e45f3f21b701271fbcb92bbda80f68cbace716",
+			"size": 405
+		},
+		{
+			"mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+			"digest": "sha256:efd59dbee6cb702d814d3a51dcd15d00675045e4734b90aef6135ce7b6734449",
+			"size": 1211
+		},
+		{
+			"mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+			"digest": "sha256:1dbf173d44d834182da9fc2e8ef156a46b9ca75783b215e6eaa7b7268b0106d2",
+			"size": 1398
+		},
+		{
+			"mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+			"digest": "sha256:2059805b74b570b36395a65a45f8a46bb7d961349e21830a7b6ed4b17b3ce684",
+			"size": 20511227
+		},
+		{
+			"mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+			"digest": "sha256:b789d5f337109f82846283079527a3c98f6f7c534257497f28715b7f19342159",
+			"size": 955
+		}
+	]
+}
+[code de sortie : 0]
+
+$ curl.exe -s https://hub.docker.com/v2/repositories/abdessamademsi/nginx-perso/
+{"user":"abdessamademsi","name":"nginx-perso","namespace":"abdessamademsi","repository_type":"image","status":1,"status_description":"active","description":"","is_private":false,"is_automated":false,"star_count":0,"pull_count":0,"last_updated":"2026-12-24T14:39:12.904036Z","last_modified":"2026-12-24T14:39:12.890109Z","date_registered":"2026-12-24T14:39:12.893476Z","collaborator_count":0,"affiliation":null,"hub_user":"abdessamademsi","has_starred":false,"permissions":{"read":true,"write":false,"admin":false},"media_types":["application/vnd.oci.image.config.v1+json"],"content_types":["image"],"categories":[],"immutable_tags_settings":{"enabled":false,"rules":[".*"]},"storage_size":null,"source":null}[code de sortie : 0]
+
