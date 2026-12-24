@@ -1,0 +1,808 @@
+<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>RoomBook : contenus à coller</title><style>body{margin:0;font:16px/1.55 system-ui,sans-serif;color:#1d2a30;background:#f3f6f7;display:grid;grid-template-columns:270px minmax(0,1fr)}
+nav{position:sticky;top:0;height:100vh;overflow:auto;padding:20px;box-sizing:border-box;background:#fff;border-right:1px solid #d5dee1;font-size:14px}
+nav b{display:block;margin:16px 0 4px}nav a{display:block;padding:4px 0;color:#1f6478;text-decoration:none}nav a:hover{text-decoration:underline}
+main{max-width:860px;padding:12px 32px 60px}section{margin-bottom:56px}h1{font-size:26px}
+.bloc{position:relative;background:#fff;border:1px solid #d5dee1;border-radius:6px;padding:14px 20px;margin:14px 0}
+button{float:right;margin-left:12px;font:inherit;font-size:14px;padding:5px 14px;border:0;border-radius:4px;background:#1f6478;color:#fff;cursor:pointer}
+table{border-collapse:collapse;margin:12px 0}td,th{border:1px solid #c6d1d5;padding:6px 9px;text-align:left;vertical-align:top}
+pre{background:#eef2f3;padding:12px;overflow:auto}blockquote{margin:12px 0;padding:4px 14px;border-left:3px solid #1f6478}mark{background:#ffe9a8}
+@media(max-width:800px){body{display:block}nav{position:static;height:auto}main{padding:12px 16px}main table{display:block;overflow:auto}}</style><nav><b>Trello</b><a href="#s13">Tableau Trello</a><a href="#s46">Les 8 cartes</a><a href="#s77">Carte de bug (partie 4)</a><b>Confluence</b><a href="#s136">Page d&#x27;accueil de l&#x27;espace RoomBook</a><a href="#s201">Arborescence et pages de section</a><a href="#s253">Exigences produit</a><a href="#s290">User stories du sprint 1</a><a href="#s334">Schéma de la base de données</a><a href="#s382">{{AAAA-MM-JJ}} · Sprint planning</a><a href="#s434">Installer le projet en local</a><a href="#s482">Choix de la base de données</a><a href="#s529">Collaborer sur une page (étape 9)</a><a href="#s582">{{AAAA-MM-JJ}} · Post-mortem : double réservation</a><b>Remise</b><a href="#s664">TP Trello et Confluence : RoomBook, équipe {{N}}</a></nav><main><section id="s13"><h1>Tableau Trello</h1>
+<h2>Espace de travail et tableau</h2>
+<ul>
+<li>Espace : <code>RoomBook – Équipe <mark>{{N}}</mark></code>, type Ingénierie / Informatique</li>
+<li>Description : <code>Projet fil rouge du module DevOps</code></li>
+<li>Tableau : <code>RoomBook – Sprint 1</code>, visibilité <strong>Espace de travail</strong> (pas Public)</li>
+</ul>
+<h2>Listes, de gauche à droite</h2>
+<ol>
+<li>Backlog</li>
+<li>À faire (Sprint)</li>
+<li>En cours</li>
+<li>En revue</li>
+<li>Terminé</li>
+</ol>
+<h2>Étiquettes</h2>
+<table>
+<thead>
+<tr>
+<th>Nom</th>
+<th>Couleur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Front</td>
+<td>bleu</td>
+</tr>
+<tr>
+<td>Back</td>
+<td>orange</td>
+</tr>
+<tr>
+<td>Bug</td>
+<td>rouge</td>
+</tr>
+<tr>
+<td>Doc</td>
+<td>vert olive</td>
+</tr>
+<tr>
+<td>DevOps</td>
+<td>violet</td>
+</tr>
+</tbody>
+</table>
+<h2>Automatisation</h2>
+<p><strong>Règle 1.</strong> Déclencheur : une carte est déplacée dans la liste « Terminé ». Actions : marquer la date d'échéance comme terminée, puis cocher tous les éléments de la checklist « Définition de terminé ».</p>
+<p><strong>Règle 2.</strong> Déclencheur : une carte est ajoutée à la liste « En cours ». Action : ajouter à la carte le membre qui l'a déplacée.</p>
+<p>Test de la règle 1 : déplacer une carte dont la checklist est à 2/3 vers Terminé. Elle doit passer à 3/3 avec une échéance verte.</p>
+<h2>Proposition de sprint</h2>
+<p>À discuter en réunion : c'est l'équipe qui décide.</p>
+<table>
+<thead>
+<tr>
+<th>Priorité</th>
+<th>Carte</th>
+<th>Liste proposée</th>
+<th>Raison</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Configurer le dépôt Git</td>
+<td>À faire (Sprint)</td>
+<td>tout le reste en dépend</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Rédiger le README</td>
+<td>À faire (Sprint)</td>
+<td>chacun doit pouvoir installer le projet</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Maquette de la page d'accueil</td>
+<td>À faire (Sprint)</td>
+<td>précède le développement de l'interface</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Créer un compte utilisateur</td>
+<td>À faire (Sprint)</td>
+<td>nécessaire pour se connecter</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Se connecter</td>
+<td>À faire (Sprint)</td>
+<td>nécessaire pour réserver</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Réserver une salle</td>
+<td>À faire (Sprint)</td>
+<td>cœur du service</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Rechercher une salle libre</td>
+<td>Backlog</td>
+<td>une liste simple des salles suffit au départ</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Annuler une réservation</td>
+<td>Backlog</td>
+<td>dépend de la réservation</td>
+</tr>
+</tbody>
+</table>
+<h2>Simulation de l'avancement</h2>
+<p>Commentaires possibles, à adapter à ce qui se passe réellement :</p>
+<ul>
+<li>vers En cours : <code>Je commence, branche feature/connexion créée.</code></li>
+<li>vers En revue : <code>PR #<mark>{{numéro}}</mark> ouverte, prête à être relue.</code></li>
+<li>vers Terminé, par le relecteur : <code>Critères d'acceptation vérifiés, checklist validée.</code></li>
+</ul>
+<p>Essayer ensuite le filtre (touche F) sur un membre puis sur l'étiquette Back, et ouvrir Menu → Activité.</p>
+<h2>Power-Ups à ajouter</h2>
+<p>Calendrier, GitHub, Confluence.</p></section><section id="s46"><h1>Les 8 cartes</h1>
+<p>Créer les titres dans la liste Backlog, puis ouvrir chaque carte pour coller sa description. Les critères de « Se connecter » viennent de l'énoncé ; les autres sont des propositions à valider par le Product Owner.</p>
+<p>Sur chaque carte du sprint :</p>
+<ul>
+<li>checklist <strong>Définition de terminé</strong> : <code>Code relu en pull request</code>, <code>Tests unitaires passent</code>, <code>Documentation mise à jour</code> ;</li>
+<li>échéance à la fin du sprint, dans une semaine ;</li>
+<li>un membre, assigné seulement pendant la planification.</li>
+</ul>
+<p>Commentaire à écrire sur « Se connecter » : <code>@<mark>{{prénom}}</mark> peux-tu valider les critères d'acceptation ?</code></p>
+<h2>Créer un compte utilisateur</h2>
+<p>Étiquettes : Front, Back</p><div class="bloc"><button type="button" data-c="c1">Copier</button><div id="c1"><p>En tant qu'étudiant, je veux créer un compte avec mon e-mail de l'école afin d'accéder au service.</p>
+<h3>Critères d'acceptation</h3>
+<ul>
+<li>Seules les adresses du domaine de l'école sont acceptées</li>
+<li>Le mot de passe compte au moins 12 caractères</li>
+<li>Un e-mail déjà utilisé affiche un message d'erreur clair</li>
+<li>Un e-mail de confirmation active le compte</li>
+</ul></div></div><h2>Se connecter</h2>
+<p>Étiquettes : Front, Back</p><div class="bloc"><button type="button" data-c="c2">Copier</button><div id="c2"><p>En tant qu'utilisateur inscrit, je veux me connecter afin de retrouver mes réservations.</p>
+<h3>Critères d'acceptation</h3>
+<ul>
+<li>Connexion avec e-mail et mot de passe</li>
+<li>Message d'erreur explicite si les identifiants sont faux</li>
+<li>Après 5 échecs, le compte est bloqué 10 minutes</li>
+<li>La session expire après 30 minutes d'inactivité</li>
+</ul></div></div><h2>Rechercher une salle libre</h2>
+<p>Étiquettes : Front</p><div class="bloc"><button type="button" data-c="c3">Copier</button><div id="c3"><p>En tant qu'utilisateur, je veux filtrer les salles par date, heure et capacité afin de trouver une salle disponible.</p>
+<h3>Critères d'acceptation</h3>
+<ul>
+<li>Filtres par date, heure de début, heure de fin et capacité minimale</li>
+<li>Seules les salles libres sur tout le créneau sont affichées</li>
+<li>Un message s'affiche si aucune salle ne correspond</li>
+<li>Un créneau passé ou incohérent est refusé</li>
+</ul></div></div><h2>Réserver une salle</h2>
+<p>Étiquettes : Back</p><div class="bloc"><button type="button" data-c="c4">Copier</button><div id="c4"><p>En tant qu'utilisateur, je veux réserver une salle sur un créneau afin de l'occuper sans conflit.</p>
+<h3>Critères d'acceptation</h3>
+<ul>
+<li>Il faut être connecté pour réserver</li>
+<li>Deux réservations actives d'une même salle ne peuvent pas se chevaucher</li>
+<li>Si le créneau est pris, un message l'indique et rien n'est enregistré</li>
+<li>La réservation apparaît dans « Mes réservations »</li>
+</ul></div></div><h2>Annuler une réservation</h2>
+<p>Étiquettes : Back</p><div class="bloc"><button type="button" data-c="c5">Copier</button><div id="c5"><p>En tant qu'utilisateur, je veux annuler ma réservation afin de libérer la salle.</p>
+<h3>Critères d'acceptation</h3>
+<ul>
+<li>Un utilisateur ne peut annuler que ses propres réservations</li>
+<li>Une confirmation est demandée avant l'annulation</li>
+<li>Le créneau redevient immédiatement réservable</li>
+<li>Une réservation déjà commencée ne peut plus être annulée</li>
+</ul></div></div><h2>Maquette de la page d'accueil</h2>
+<p>Étiquettes : Front</p><div class="bloc"><button type="button" data-c="c6">Copier</button><div id="c6"><p>En tant qu'équipe, nous voulons une maquette validée afin de développer une interface cohérente.</p>
+<h3>Critères d'acceptation</h3>
+<ul>
+<li>La maquette couvre l'affichage ordinateur et mobile</li>
+<li>Elle montre la recherche, la connexion et la liste des salles</li>
+<li>Le Product Owner l'a validée en commentaire</li>
+<li>Le lien vers la maquette est joint à la carte</li>
+</ul></div></div><h2>Configurer le dépôt Git</h2>
+<p>Étiquettes : DevOps</p><div class="bloc"><button type="button" data-c="c7">Copier</button><div id="c7"><p>En tant qu'équipe, nous voulons un dépôt avec branche main protégée afin de collaborer sans écraser le travail des autres.</p>
+<h3>Critères d'acceptation</h3>
+<ul>
+<li>Tous les membres de l'équipe ont accès au dépôt</li>
+<li>Un push direct sur main est refusé</li>
+<li>Une pull request exige au moins une approbation</li>
+<li>Le fichier .gitignore exclut .env</li>
+</ul></div></div><h2>Rédiger le README</h2>
+<p>Étiquettes : Doc</p><div class="bloc"><button type="button" data-c="c8">Copier</button><div id="c8"><p>En tant que nouveau développeur, je veux un README clair afin d'installer le projet en moins de 15 minutes.</p>
+<h3>Critères d'acceptation</h3>
+<ul>
+<li>Les prérequis et leurs versions sont listés</li>
+<li>Les commandes d'installation peuvent être copiées telles quelles</li>
+<li>Un coéquipier a suivi la procédure sans aide en moins de 15 minutes</li>
+<li>Le README pointe vers le guide Confluence</li>
+</ul></div></div></section><section id="s77"><h1>Carte de bug (partie 4)</h1>
+<p>Titre : <code>Double réservation possible sur le même créneau</code>. Étiquettes : Bug, Back. Position : en haut de <strong>À faire (Sprint)</strong>. Échéance : 48 heures. Membre : <mark>{{développeur}}</mark>. Pièce jointe : lien de la page de post-mortem.</p>
+<p>Checklist : la « Définition de terminé » habituelle, plus <code>Test automatisé de non-régression ajouté</code>.</p>
+<p>Faire ensuite avancer la carte jusqu'à Terminé, avec un commentaire à chaque étape.</p><div class="bloc"><button type="button" data-c="c9">Copier</button><div id="c9"><p>Un utilisateur a pu réserver une salle déjà réservée par une autre personne sur le même créneau.</p>
+<h3>Étapes pour reproduire</h3>
+<ol>
+<li>Se connecter avec le compte A et réserver la Salle 12 de 10 h à 12 h.</li>
+<li>Se connecter avec le compte B, dans un autre navigateur.</li>
+<li>Réserver la Salle 12, le même jour, de 10 h à 12 h.</li>
+<li>Recommencer avec un créneau qui chevauche le premier, de 11 h à 13 h.</li>
+</ol>
+<h3>Résultat attendu</h3>
+<p>La seconde réservation est refusée avec le message « Cette salle est déjà réservée sur ce créneau ». Rien n'est enregistré.</p>
+<h3>Résultat obtenu</h3>
+<p>La seconde réservation est confirmée. Les deux utilisateurs ont une réservation valide pour la même salle.</p>
+<h3>Impact</h3>
+<p>Deux groupes se présentent dans la même salle. Le critère d'acceptation « sans conflit » de la carte « Réserver une salle » n'est pas respecté.</p></div></div></section><section id="s136"><h1>Page d'accueil de l'espace RoomBook</h1>
+<p>À insérer à la main :</p>
+<ul>
+<li>le bloc cité « Liens utiles » dans un panneau <code>/info</code> ;</li>
+<li>l'adresse du tableau Trello, en affichage <strong>intégré</strong> ;</li>
+<li><code>/enfants</code> sous « Sections ».</li>
+</ul><div class="bloc"><button type="button" data-c="c10">Copier</button><div id="c10"><p>RoomBook est une application web de réservation de salles pour l'école. Elle permet de créer un compte, de se connecter, de trouver une salle libre sur un créneau, de la réserver et d'annuler sa réservation. Cet espace rassemble ce que l'équipe a besoin de savoir pour la construire.</p>
+<h2>L'équipe</h2>
+<table>
+<thead>
+<tr>
+<th>Rôle</th>
+<th>Personne</th>
+<th>Responsabilité</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Product Owner</td>
+<td><mark>{{@nom}}</mark></td>
+<td>Rédige les user stories, fixe les priorités</td>
+</tr>
+<tr>
+<td>Scrum Master</td>
+<td><mark>{{@nom}}</mark></td>
+<td>Gère Trello et Confluence, anime la planification</td>
+</tr>
+<tr>
+<td>Développeur</td>
+<td><mark>{{@nom}}</mark></td>
+<td>Réalise les cartes, rédige les guides techniques</td>
+</tr>
+<tr>
+<td>Développeur</td>
+<td><mark>{{@nom}}</mark></td>
+<td>Réalise les cartes, rédige les guides techniques</td>
+</tr>
+<tr>
+<td>Rédacteur (tournant)</td>
+<td><mark>{{@nom}}</mark></td>
+<td>Rédige les comptes rendus</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Liens utiles</strong><br />
+Dépôt Git : <mark>{{adresse du dépôt}}</mark><br />
+Tableau Trello : <mark>{{adresse du tableau}}</mark></p>
+</blockquote>
+<h2>Tableau du sprint</h2>
+<p><mark>{{coller ici l'adresse du tableau Trello}}</mark></p>
+<h2>Nos règles de fonctionnement</h2>
+<ul>
+<li>Chaque carte Trello de type user story pointe vers sa page de spécification.</li>
+<li>Une carte ne passe dans « Terminé » que si la documentation concernée est à jour.</li>
+<li>Chaque réunion donne lieu à un compte rendu daté, avec des tâches assignées.</li>
+<li>Toute décision technique structurante a sa page dans la section Décisions.</li>
+<li>Personne ne relit sa propre pull request.</li>
+<li>Une carte bloquée plus d'une journée est signalée en commentaire.</li>
+</ul>
+<h2>Sections</h2></div></div></section><section id="s201"><h1>Arborescence et pages de section</h1>
+<pre><code>RoomBook (accueil)
+├── Spécifications
+│   ├── Exigences produit
+│   └── User stories du sprint 1
+├── Architecture
+│   └── Schéma de la base de données
+├── Réunions
+│   ├── AAAA-MM-JJ · Sprint planning
+│   └── AAAA-MM-JJ · Post-mortem : double réservation
+├── Décisions
+│   └── Choix de la base de données
+└── Guides techniques
+    └── Installer le projet en local
+</code></pre>
+<p>Une phrase par page de section, suivie de <code>/enfants</code> :</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Texte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spécifications</td>
+<td>Ce que l'application doit faire, vu par ses utilisateurs.</td>
+</tr>
+<tr>
+<td>Architecture</td>
+<td>Comment l'application est construite.</td>
+</tr>
+<tr>
+<td>Réunions</td>
+<td>Comptes rendus datés, titrés AAAA-MM-JJ pour rester triés par date.</td>
+</tr>
+<tr>
+<td>Décisions</td>
+<td>Nos choix techniques et leurs raisons.</td>
+</tr>
+<tr>
+<td>Guides techniques</td>
+<td>Les procédures utiles aux développeurs.</td>
+</tr>
+</tbody>
+</table></section><section id="s253"><h1>Exigences produit</h1>
+<p>Parent : Spécifications. Modèle : <strong>Exigences produit</strong>.</p>
+<p>À insérer à la main : <code>/statut</code> en haut de page, BROUILLON puis EN REVUE quand la page est prête.</p><div class="bloc"><button type="button" data-c="c11">Copier</button><div id="c11"><table>
+<thead>
+<tr>
+<th>Rubrique</th>
+<th>Valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Propriétaire du document</td>
+<td><mark>{{@Product Owner}}</mark></td>
+</tr>
+<tr>
+<td>Version cible</td>
+<td>Sprint 1</td>
+</tr>
+<tr>
+<td>Dernière revue</td>
+<td><mark>{{date}}</mark></td>
+</tr>
+</tbody>
+</table>
+<h2>Contexte</h2>
+<p>Les étudiants et les enseignants n'ont pas de moyen simple de savoir quelle salle est libre, et deux groupes peuvent se retrouver au même endroit. RoomBook permet de rechercher une salle sur un créneau, de la réserver et d'annuler sa réservation. L'objectif principal est qu'une salle ne soit jamais réservée deux fois sur le même créneau.</p>
+<h2>Exigences</h2>
+<table>
+<thead>
+<tr>
+<th>Titre</th>
+<th>Description</th>
+<th>Étiquettes</th>
+<th>Priorité</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Créer un compte utilisateur</td>
+<td>En tant qu'étudiant, je veux créer un compte avec mon e-mail de l'école afin d'accéder au service.</td>
+<td>Front, Back</td>
+<td>Must have</td>
+</tr>
+<tr>
+<td>Se connecter</td>
+<td>En tant qu'utilisateur inscrit, je veux me connecter afin de retrouver mes réservations.</td>
+<td>Front, Back</td>
+<td>Must have</td>
+</tr>
+<tr>
+<td>Rechercher une salle libre</td>
+<td>En tant qu'utilisateur, je veux filtrer les salles par date, heure et capacité afin de trouver une salle disponible.</td>
+<td>Front</td>
+<td>Should have</td>
+</tr>
+<tr>
+<td>Réserver une salle</td>
+<td>En tant qu'utilisateur, je veux réserver une salle sur un créneau afin de l'occuper sans conflit.</td>
+<td>Back</td>
+<td>Must have</td>
+</tr>
+<tr>
+<td>Annuler une réservation</td>
+<td>En tant qu'utilisateur, je veux annuler ma réservation afin de libérer la salle.</td>
+<td>Back</td>
+<td>Should have</td>
+</tr>
+<tr>
+<td>Maquette de la page d'accueil</td>
+<td>En tant qu'équipe, nous voulons une maquette validée afin de développer une interface cohérente.</td>
+<td>Front</td>
+<td>Should have</td>
+</tr>
+<tr>
+<td>Configurer le dépôt Git</td>
+<td>En tant qu'équipe, nous voulons un dépôt avec branche main protégée afin de collaborer sans écraser le travail des autres.</td>
+<td>DevOps</td>
+<td>Must have</td>
+</tr>
+<tr>
+<td>Rédiger le README</td>
+<td>En tant que nouveau développeur, je veux un README clair afin d'installer le projet en moins de 15 minutes.</td>
+<td>Doc</td>
+<td>Must have</td>
+</tr>
+</tbody>
+</table>
+<h2>Hors périmètre du sprint 1</h2>
+<ul>
+<li>Validation des réservations par un administrateur</li>
+<li>Réservations récurrentes</li>
+<li>Application mobile native</li>
+</ul>
+<h2>Question ouverte</h2>
+<ul>
+<li>Qui peut réserver l'amphithéâtre : tout le monde ou seulement les enseignants ?</li>
+</ul></div></div></section><section id="s290"><h1>User stories du sprint 1</h1>
+<p>Parent : Spécifications.</p>
+<p>À insérer à la main : l'adresse de la carte « Se connecter » en affichage <strong>carte</strong>. Ajuster le tableau aux cartes réellement retenues en réunion.</p><div class="bloc"><button type="button" data-c="c12">Copier</button><div id="c12"><p>Cartes proposées pour le sprint 1. L'avancement se suit sur Trello ; cette page garde le périmètre convenu.</p>
+<table>
+<thead>
+<tr>
+<th>Carte</th>
+<th>Étiquettes</th>
+<th>Carte Trello</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Configurer le dépôt Git</td>
+<td>DevOps</td>
+<td><mark>{{lien}}</mark></td>
+</tr>
+<tr>
+<td>Rédiger le README</td>
+<td>Doc</td>
+<td><mark>{{lien}}</mark></td>
+</tr>
+<tr>
+<td>Maquette de la page d'accueil</td>
+<td>Front</td>
+<td><mark>{{lien}}</mark></td>
+</tr>
+<tr>
+<td>Créer un compte utilisateur</td>
+<td>Front, Back</td>
+<td><mark>{{lien}}</mark></td>
+</tr>
+<tr>
+<td>Se connecter</td>
+<td>Front, Back</td>
+<td><mark>{{lien}}</mark></td>
+</tr>
+<tr>
+<td>Réserver une salle</td>
+<td>Back</td>
+<td><mark>{{lien}}</mark></td>
+</tr>
+</tbody>
+</table>
+<p>Le détail et les priorités de toutes les stories sont dans la page Exigences produit.</p></div></div></section><section id="s334"><h1>Schéma de la base de données</h1>
+<p>Parent : Architecture. Schéma proposé pour le sprint 1, à valider par les développeurs.</p><div class="bloc"><button type="button" data-c="c13">Copier</button><div id="c13"><p>La base PostgreSQL contient trois tables. Une réservation relie un utilisateur à une salle sur un créneau.</p>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Colonnes principales</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>utilisateurs</td>
+<td>id, email (unique), mot_de_passe_hash, echecs_connexion, bloque_jusqu_a</td>
+<td>Comptes et blocage après 5 échecs</td>
+</tr>
+<tr>
+<td>salles</td>
+<td>nom (clé primaire), capacite</td>
+<td>Salles réservables</td>
+</tr>
+<tr>
+<td>reservations</td>
+<td>id, salle, utilisateur_id, creneau, annulee_le</td>
+<td>Réservations actives et annulées</td>
+</tr>
+</tbody>
+</table>
+<h2>Règles portées par la base</h2>
+<ul>
+<li>Une adresse e-mail ne correspond qu'à un seul compte.</li>
+<li>La capacité d'une salle est strictement positive.</li>
+<li>Un créneau n'est jamais vide.</li>
+<li>Une annulation renseigne la date <code>annulee_le</code> : l'historique est conservé.</li>
+</ul>
+<h2>Script SQL</h2>
+<pre><code class="language-sql">CREATE TABLE utilisateurs (
+    id                BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    email             TEXT NOT NULL UNIQUE,
+    mot_de_passe_hash TEXT NOT NULL,
+    echecs_connexion  INT NOT NULL DEFAULT 0,
+    bloque_jusqu_a    TIMESTAMPTZ
+);
+
+CREATE TABLE salles (
+    nom      TEXT PRIMARY KEY,
+    capacite INT NOT NULL CHECK (capacite &gt; 0)
+);
+
+CREATE TABLE reservations (
+    id             BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    salle          TEXT NOT NULL REFERENCES salles (nom),
+    utilisateur_id BIGINT NOT NULL REFERENCES utilisateurs (id),
+    creneau        TSTZRANGE NOT NULL CHECK (NOT isempty(creneau)),
+    annulee_le     TIMESTAMPTZ
+);
+</code></pre>
+<p>La contrainte qui interdit les chevauchements a été ajoutée après le bug de double réservation : voir le post-mortem dans la section Réunions.</p></div></div><p>La dernière phrase s'ajoute seulement une fois la partie 4 traitée.</p></section><section id="s382"><h1><mark>{{AAAA-MM-JJ}}</mark> · Sprint planning</h1>
+<p>Parent : Réunions. Modèle : <strong>Notes de réunion</strong>. À compléter pendant la réunion : rien ci-dessous ne remplace ce que l'équipe a réellement décidé.</p>
+<p>À insérer à la main : participants avec <code>@</code>, tâches avec <code>[]</code>, dates avec <code>//</code>.</p><div class="bloc"><button type="button" data-c="c14">Copier</button><div id="c14"><p><strong>Date :</strong> <mark>{{date}}</mark><br />
+<strong>Participants :</strong> <mark>{{@nom, @nom, @nom, @nom}}</mark><br />
+<strong>Rédacteur :</strong> <mark>{{@nom}}</mark>  </p>
+<h2>Ordre du jour</h2>
+<ol>
+<li>Priorités du Backlog</li>
+<li>Choix des cartes du sprint 1</li>
+<li>Répartition du travail</li>
+</ol>
+<h2>Objectif du sprint</h2>
+<p><mark>{{une phrase, par exemple : un utilisateur inscrit peut se connecter et réserver une salle}}</mark></p>
+<h2>Cartes retenues</h2>
+<table>
+<thead>
+<tr>
+<th>Carte</th>
+<th>Responsable</th>
+<th>Échéance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><mark>{{carte}}</mark></td>
+<td><mark>{{@nom}}</mark></td>
+<td><mark>{{date}}</mark></td>
+</tr>
+<tr>
+<td><mark>{{carte}}</mark></td>
+<td><mark>{{@nom}}</mark></td>
+<td><mark>{{date}}</mark></td>
+</tr>
+<tr>
+<td><mark>{{carte}}</mark></td>
+<td><mark>{{@nom}}</mark></td>
+<td><mark>{{date}}</mark></td>
+</tr>
+<tr>
+<td><mark>{{carte}}</mark></td>
+<td><mark>{{@nom}}</mark></td>
+<td><mark>{{date}}</mark></td>
+</tr>
+</tbody>
+</table>
+<h2>Cartes laissées dans le Backlog</h2>
+<ul>
+<li><mark>{{carte et raison}}</mark></li>
+<li><mark>{{carte et raison}}</mark></li>
+</ul>
+<h2>Décisions</h2>
+<ul>
+<li><mark>{{décision}}</mark></li>
+</ul>
+<h2>Tâches</h2>
+<ul>
+<li><mark>{{@nom}}</mark> créer le dépôt Git et protéger la branche main avant le <mark>{{date}}</mark></li>
+<li><mark>{{@nom}}</mark> tester la page « Installer le projet en local » avant le <mark>{{date}}</mark></li>
+<li><mark>{{@nom}}</mark> relire la page Exigences produit avant le <mark>{{date}}</mark></li>
+</ul></div></div></section><section id="s434"><h1>Installer le projet en local</h1>
+<p>Parent : Guides techniques.</p>
+<p>Les commandes suivent le projet RoomBook du TP Docker Compose (port 8000, route <code>/sante</code>), pour que la page puisse vraiment être testée. L'exemple de l'énoncé utilise <code>http://localhost:8080/health</code> : garder l'un ou l'autre selon le dépôt de l'équipe.</p>
+<p>À insérer à la main :</p>
+<ul>
+<li><code>/sommaire</code> tout en haut ;</li>
+<li>« Prérequis » dans un panneau <code>/info</code> ;</li>
+<li>« Secrets » dans un panneau <code>/avertissement</code> ;</li>
+<li>langage <strong>Bash</strong> sur chaque bloc de code ;</li>
+<li>« Problèmes fréquents » dans un élément <code>/développer</code>.</li>
+</ul><div class="bloc"><button type="button" data-c="c15">Copier</button><div id="c15"><p>Cette page permet de lancer RoomBook sur son poste en moins de 15 minutes.</p>
+<blockquote>
+<p><strong>Prérequis</strong><br />
+Git 2.40 ou plus récent : <code>git --version</code><br />
+Docker Desktop, ou Docker Engine avec Compose v2 : <code>docker compose version</code><br />
+Les ports 8000 et 8080 libres</p>
+</blockquote>
+<h2>1. Cloner le dépôt</h2>
+<pre><code class="language-bash">git clone <mark>{{adresse du dépôt}}</mark>
+cd roombook
+</code></pre>
+<h2>2. Créer le fichier de configuration</h2>
+<pre><code class="language-bash">cp .env.example .env
+</code></pre>
+<p>Ouvrir ensuite <code>.env</code> et remplacer les valeurs factices par les siennes.</p>
+<blockquote>
+<p><strong>Secrets</strong><br />
+Ne jamais committer le fichier <code>.env</code>, un mot de passe, un jeton ou une clé privée. Seul <code>.env.example</code>, avec des valeurs factices, est versionné. Un secret poussé par erreur doit être changé tout de suite : le supprimer dans un nouveau commit ne l'efface pas de l'historique.</p>
+</blockquote>
+<h2>3. Lancer l'application et sa base de données</h2>
+<pre><code class="language-bash">docker compose up -d --build
+docker compose ps
+</code></pre>
+<p>Attendre que les services soient affichés <code>healthy</code>.</p>
+<h2>4. Vérifier que tout fonctionne</h2>
+<pre><code class="language-bash">curl http://localhost:8000/sante
+curl http://localhost:8000/salles
+</code></pre>
+<p>La première commande répond <code>{"statut":"ok"}</code>. La seconde renvoie la liste des salles.</p>
+<h2>5. Arrêter l'application</h2>
+<pre><code class="language-bash">docker compose down
+</code></pre>
+<p>Les données sont conservées. L'option <code>-v</code> les supprime.</p>
+<h2>Problèmes fréquents</h2>
+<table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Cause</th>
+<th>Solution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>port is already allocated</code></td>
+<td>Un autre programme utilise le port</td>
+<td>Arrêter ce programme ou changer le port publié</td>
+</tr>
+<tr>
+<td><code>variable is not set</code></td>
+<td><code>.env</code> absent ou incomplet</td>
+<td>Reprendre l'étape 2</td>
+</tr>
+<tr>
+<td><code>password authentication failed</code></td>
+<td>Mot de passe changé après la création de la base</td>
+<td><code>docker compose down -v</code>, puis étape 3 (efface les données locales)</td>
+</tr>
+<tr>
+<td><code>Cannot connect to the Docker daemon</code></td>
+<td>Docker n'est pas démarré</td>
+<td>Lancer Docker Desktop</td>
+</tr>
+<tr>
+<td>Code modifié sans effet</td>
+<td>Image non reconstruite</td>
+<td><code>docker compose up -d --build</code></td>
+</tr>
+</tbody>
+</table>
+<p>Procédure testée par <mark>{{@nom}}</mark> le <mark>{{date}}</mark>, sans aide de l'auteur.</p></div></div></section><section id="s482"><h1>Choix de la base de données</h1>
+<p>Parent : Décisions. Modèle : <strong>Décision</strong> (ou DACI).</p>
+<p>À insérer à la main : <code>/statut</code> DÉCIDÉ, une fois l'équipe d'accord.</p><div class="bloc"><button type="button" data-c="c16">Copier</button><div id="c16"><table>
+<thead>
+<tr>
+<th>Rubrique</th>
+<th>Valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Date</td>
+<td><mark>{{date}}</mark></td>
+</tr>
+<tr>
+<td>Personnes impliquées</td>
+<td><mark>{{@nom, @nom, @nom, @nom}}</mark></td>
+</tr>
+</tbody>
+</table>
+<h2>Contexte</h2>
+<p>RoomBook enregistre des utilisateurs, des salles et des réservations, fortement liés entre eux. Une salle ne doit jamais être réservée deux fois sur le même créneau, même si deux demandes arrivent en même temps. La base doit aussi être gratuite et facile à lancer avec Docker.</p>
+<h2>Options envisagées</h2>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Avantages</th>
+<th>Inconvénients</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PostgreSQL</td>
+<td>Transactions complètes ; types d'intervalles et contrainte d'exclusion, qui interdisent les chevauchements directement dans la base</td>
+<td>Contrainte d'exclusion peu connue des débutants</td>
+</tr>
+<tr>
+<td>MySQL</td>
+<td>Très répandu ; transactions avec InnoDB ; beaucoup de documentation</td>
+<td>Pas de contrainte d'exclusion : le contrôle des chevauchements repose sur le code et des verrous</td>
+</tr>
+<tr>
+<td>MongoDB</td>
+<td>Schéma souple ; démarrage rapide</td>
+<td>Données relationnelles mal adaptées aux documents ; non-chevauchement à gérer dans l'application</td>
+</tr>
+</tbody>
+</table>
+<h2>Décision</h2>
+<p>Nous retenons <strong>PostgreSQL 16</strong>. C'est la seule des trois options qui garantit l'absence de chevauchement par une simple contrainte, quel que soit le code qui écrit dans la base.</p>
+<h2>Conséquences</h2>
+<ul>
+<li>L'image <code>postgres:16</code> est utilisée sur tous les postes.</li>
+<li>Les règles essentielles sont écrites dans le schéma, pas seulement dans l'API.</li>
+<li>L'équipe doit apprendre à utiliser les types d'intervalles.</li>
+</ul></div></div></section><section id="s529"><h1>Collaborer sur une page (étape 9)</h1>
+<p>À faire à deux, avec deux comptes différents.</p>
+<ol>
+<li><strong>Édition simultanée</strong> : ouvrir ensemble « Installer le projet en local » et modifier chacun une section.</li>
+<li><strong>Commentaire en ligne</strong> sur la page d'exigences : sélectionner « Réservations récurrentes » et demander, par exemple, <code>Peut-on les prévoir pour le sprint 2 ?</code> L'auteur répond, puis clique sur Résoudre.</li>
+<li><strong>Commentaire de page</strong> : un avis général et sincère en bas du document.</li>
+<li><strong>Historique</strong> : menu … → Historique des versions, comparer deux versions, restaurer la précédente, puis revenir à la version à jour.</li>
+<li><strong>Observer</strong> : cliquer sur l'œil de la page.</li>
+</ol></section><section id="s582"><h1><mark>{{AAAA-MM-JJ}}</mark> · Post-mortem : double réservation</h1>
+<p>Parent : Réunions. Le scénario est fictif : relever les heures réelles de la simulation dans l'activité de la carte Trello.</p>
+<p>À insérer à la main : lien de la carte du bug, tâches avec <code>[]</code>, <code>@</code> et <code>//</code>.</p><div class="bloc"><button type="button" data-c="c17">Copier</button><div id="c17"><p><strong>Carte Trello :</strong> <mark>{{lien de la carte}}</mark><br />
+<strong>Participants :</strong> <mark>{{@nom, @nom, @nom, @nom}}</mark>  </p>
+<h2>Résumé</h2>
+<p>Un utilisateur a pu réserver une salle déjà réservée sur le même créneau. Les deux réservations ont été confirmées. Cette page décrit les causes et les améliorations, sans chercher de responsable.</p>
+<h2>Chronologie</h2>
+<table>
+<thead>
+<tr>
+<th>Heure</th>
+<th>Événement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><mark>{{heure}}</mark></td>
+<td>Un utilisateur signale la double réservation</td>
+</tr>
+<tr>
+<td><mark>{{heure}}</mark></td>
+<td>Carte Bug créée, assignée, échéance à 48 heures</td>
+</tr>
+<tr>
+<td><mark>{{heure}}</mark></td>
+<td>Problème reproduit avec deux comptes</td>
+</tr>
+<tr>
+<td><mark>{{heure}}</mark></td>
+<td>Correction proposée en pull request</td>
+</tr>
+<tr>
+<td><mark>{{heure}}</mark></td>
+<td>Correction relue, carte dans Terminé</td>
+</tr>
+</tbody>
+</table>
+<h2>Cause probable</h2>
+<p>L'API vérifie que la salle est libre, puis enregistre la réservation, en deux opérations séparées. Si deux demandes arrivent presque en même temps, chacune voit la salle libre et les deux sont enregistrées. Un contrôle limité aux heures de début identiques laisserait aussi passer un chevauchement partiel. Dans les deux cas, la base n'avait aucune règle pour refuser la seconde réservation.</p>
+<h2>Pourquoi ne l'a-t-on pas vu plus tôt ?</h2>
+<ul>
+<li>Aucun test ne couvrait deux réservations simultanées ou qui se chevauchent.</li>
+<li>La relecture n'incluait pas de vérification des règles métier dans la base.</li>
+</ul>
+<h2>Correction</h2>
+<p>La règle est placée dans PostgreSQL, qui refuse désormais tout chevauchement entre réservations actives :</p>
+<pre><code class="language-sql">CREATE EXTENSION IF NOT EXISTS btree_gist;
+
+ALTER TABLE reservations
+    ADD CONSTRAINT pas_de_chevauchement
+    EXCLUDE USING gist (salle WITH =, creneau WITH &amp;&amp;)
+    WHERE (annulee_le IS NULL);
+</code></pre>
+<p>Les doublons existants doivent être traités avant l'ajout de la contrainte, sinon PostgreSQL la refuse. L'API transforme ensuite l'erreur en réponse 409 avec le message « Cette salle est déjà réservée sur ce créneau ».</p>
+<h2>Actions</h2>
+<ul>
+<li><mark>{{@nom}}</mark> ajouter un test automatisé avec deux réservations simultanées, avant le <mark>{{date}}</mark></li>
+<li><mark>{{@nom}}</mark> ajouter un test avec un chevauchement partiel, avant le <mark>{{date}}</mark></li>
+<li><mark>{{@nom}}</mark> prévenir les utilisateurs concernés et les replacer dans une autre salle, avant le <mark>{{date}}</mark></li>
+<li><mark>{{@nom}}</mark> mettre à jour la page « Schéma de la base de données », avant le <mark>{{date}}</mark></li>
+</ul>
+<h2>Ce qui a bien fonctionné</h2>
+<ul>
+<li><mark>{{à compléter par l'équipe}}</mark></li>
+</ul></div></div></section><section id="s664"><h1>TP Trello et Confluence : RoomBook, équipe <mark>{{N}}</mark></h1><div class="bloc"><button type="button" data-c="c18">Copier</button><div id="c18"><p><strong>Membres :</strong> <mark>{{noms et rôles}}</mark>  </p>
+<h2>Adresses</h2>
+<ul>
+<li>Tableau Trello : <mark>{{adresse}}</mark></li>
+<li>Espace Confluence : <mark>{{adresse}}</mark></li>
+</ul>
+<p>L'enseignante a été invitée sur les deux outils le <mark>{{date}}</mark>.</p>
+<h2>Captures d'écran</h2>
+<ol>
+<li>Tableau Trello « RoomBook – Sprint 1 » : <mark>{{capture}}</mark></li>
+<li>Arborescence de l'espace Confluence : <mark>{{capture}}</mark></li>
+<li>Page « Installer le projet en local » : <mark>{{capture}}</mark></li>
+</ol>
+<h2>Question : pourquoi une liste « En revue » distincte de « En cours » ?</h2>
+<p>« En cours » signifie qu'un développeur écrit encore le code. « En revue » signifie que son travail est fini et qu'il attend une action de quelqu'un d'autre : relecture ou test. Séparer les deux montre qui doit agir et rend visibles les goulots d'étranglement : si « En revue » se remplit, l'équipe doit relire avant de commencer de nouvelles cartes.</p>
+<p>Cette liste correspond à la vie d'une pull request. Le développeur pousse sa branche, ouvre la pull request et déplace la carte dans « En revue ». Si le relecteur demande des changements, la carte peut revenir dans « En cours ». Une fois la pull request approuvée et fusionnée dans <code>main</code>, le relecteur place la carte dans « Terminé ».</p>
+<h2>Automatisation : règles et justification</h2>
+<ul>
+<li><strong>Carte déplacée dans « Terminé »</strong> : l'échéance est marquée comme terminée et la checklist cochée. Le tableau reste cohérent sans saisie répétée. La règle ne remplace pas la relecture : le relecteur vérifie chaque point avant de déplacer la carte.</li>
+<li><strong>Carte ajoutée à « En cours »</strong> : la personne qui la déplace en devient membre. Aucune carte en cours ne reste sans responsable.</li>
+</ul></div></div></section></main><script>document.querySelectorAll('button').forEach(b=>b.onclick=()=>{const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.c));const s=getSelection();s.removeAllRanges();s.addRange(r);const ok=document.execCommand('copy');s.removeAllRanges();b.textContent=ok?'Copié':'Échec : copier à la main';setTimeout(()=>b.textContent='Copier',1800)})</script></html>
