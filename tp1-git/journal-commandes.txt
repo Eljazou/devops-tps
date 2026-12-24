@@ -1,0 +1,778 @@
+
+##### P1 Q6
+$ git --version
+git version 2.43.0
+$ git -- version
+unknown option: --
+usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]
+           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]
+           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--bare]
+           [--git-dir=<path>] [--work-tree=<path>] [--namespace=<name>]
+           [--config-env=<name>=<envvar>] <command> [<args>]
+[code retour 129]
+
+##### Q8
+$ git config --list
+init.defaultbranch=master
+$ git config –list
+error: key does not contain a section: –list
+[code retour 1]
+$ git var GIT_EDITOR
+true
+
+##### Q9
+$ git config --system
+usage: git config [<options>]
+
+Config file location
+    --[no-]global         use global config file
+    --[no-]system         use system config file
+    --[no-]local          use repository config file
+    --[no-]worktree       use per-worktree config file
+    -f, --[no-]file <file>
+                          use given config file
+    --[no-]blob <blob-id> read config from given blob object
+
+Action
+    --[no-]get            get value: name [value-pattern]
+    --[no-]get-all        get all values: key [value-pattern]
+    --[no-]get-regexp     get values for regexp: name-regex [value-pattern]
+    --[no-]get-urlmatch   get value specific for the URL: section[.var] URL
+    --[no-]replace-all    replace all matching variables: name value [value-pattern]
+    --[no-]add            add a new variable: name value
+    --[no-]unset          remove a variable: name [value-pattern]
+    --[no-]unset-all      remove all matches: name [value-pattern]
+    --[no-]rename-section rename section: old-name new-name
+    --[no-]remove-section remove a section: name
+    -l, --[no-]list       list all
+    --[no-]fixed-value    use string equality when comparing values to 'value-pattern'
+    -e, --[no-]edit       open an editor
+    --[no-]get-color      find the color configured: slot [default]
+    --[no-]get-colorbool  find the color setting: slot [stdout-is-tty]
+
+Type
+    -t, --[no-]type <type>
+                          value is given this type
+    --bool                value is "true" or "false"
+    --int                 value is decimal number
+    --bool-or-int         value is --bool or --int
+    --bool-or-str         value is --bool or string
+    --path                value is a path (file or directory name)
+    --expiry-date         value is an expiry date
+
+Other
+    -z, --[no-]null       terminate values with NUL byte
+    --[no-]name-only      show variable names only
+    --[no-]includes       respect include directives on lookup
+    --[no-]show-origin    show origin of config (file, standard input, blob, command line)
+    --[no-]show-scope     show scope of config (worktree, local, global, system, command)
+    --[no-]default <value>
+                          with --get, use default value when missing entry
+
+[code retour 129]
+$ git config --global
+usage: git config [<options>]
+
+Config file location
+    --[no-]global         use global config file
+    --[no-]system         use system config file
+    --[no-]local          use repository config file
+    --[no-]worktree       use per-worktree config file
+    -f, --[no-]file <file>
+                          use given config file
+    --[no-]blob <blob-id> read config from given blob object
+
+Action
+    --[no-]get            get value: name [value-pattern]
+    --[no-]get-all        get all values: key [value-pattern]
+    --[no-]get-regexp     get values for regexp: name-regex [value-pattern]
+    --[no-]get-urlmatch   get value specific for the URL: section[.var] URL
+    --[no-]replace-all    replace all matching variables: name value [value-pattern]
+    --[no-]add            add a new variable: name value
+    --[no-]unset          remove a variable: name [value-pattern]
+    --[no-]unset-all      remove all matches: name [value-pattern]
+    --[no-]rename-section rename section: old-name new-name
+    --[no-]remove-section remove a section: name
+    -l, --[no-]list       list all
+    --[no-]fixed-value    use string equality when comparing values to 'value-pattern'
+    -e, --[no-]edit       open an editor
+    --[no-]get-color      find the color configured: slot [default]
+    --[no-]get-colorbool  find the color setting: slot [stdout-is-tty]
+
+Type
+    -t, --[no-]type <type>
+                          value is given this type
+    --bool                value is "true" or "false"
+    --int                 value is decimal number
+    --bool-or-int         value is --bool or --int
+    --bool-or-str         value is --bool or string
+    --path                value is a path (file or directory name)
+    --expiry-date         value is an expiry date
+
+Other
+    -z, --[no-]null       terminate values with NUL byte
+    --[no-]name-only      show variable names only
+    --[no-]includes       respect include directives on lookup
+    --[no-]show-origin    show origin of config (file, standard input, blob, command line)
+    --[no-]show-scope     show scope of config (worktree, local, global, system, command)
+    --[no-]default <value>
+                          with --get, use default value when missing entry
+
+[code retour 129]
+$ git config --local
+fatal: --local can only be used inside a git repository
+[code retour 128]
+
+##### Q14
+$ git config --local --edit
+fatal: --local can only be used inside a git repository
+[code retour 128]
+
+##### Q15
+$ git config --global user.name 'abdessamad'
+$ git config --global user.email '167857821+Eljazou@users.noreply.github.com'
+
+##### Q16
+$ git config --global user.name
+abdessamad
+$ git config --global user.email
+167857821+Eljazou@users.noreply.github.com
+
+##### Q17
+$ git config --list --show-origin
+file:/etc/gitconfig	init.defaultbranch=master
+file:~/.gitconfig	user.name=abdessamad
+file:~/.gitconfig	user.email=167857821+Eljazou@users.noreply.github.com
+
+##### Q18
+$ cat ~/.gitconfig
+[user]
+	name = abdessamad
+	email = 167857821+Eljazou@users.noreply.github.com
+
+##### Q19-22
+$ mkdir MyGitCMD MyGitMW
+$ cd MyGitMW && git init; ls -A; ls .git; cd ..
+Initialized empty Git repository in ~/tp1/MyGitMW/.git/
+.git
+HEAD
+branches
+config
+description
+hooks
+info
+objects
+refs
+$ rm -rf MyGitCMD MyGitMW
+
+##### Q23-24
+$ mkdir HelloGit
+$ cd HelloGit
+$ git init
+Initialized empty Git repository in ~/tp1/HelloGit/.git/
+
+##### Q25
+$ git status
+On branch master
+
+No commits yet
+
+nothing to commit (create/copy files and use "git add" to track)
+
+##### Q26
+$ touch README.txt
+$ echo "Hi Git, I'm using you" > README.txt
+
+##### Q27
+$ git status
+On branch master
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	README.txt
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+##### Q28
+$ git add README.txt
+$ git status
+On branch master
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+	new file:   README.txt
+
+
+##### Q29
+$ git rm --cached README.txt
+rm 'README.txt'
+$ git status
+On branch master
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	README.txt
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+##### Q30-31
+$ echo 'second file' > secondfile.txt
+$ printf '<h1>Hello Git</h1>\n' > index.html
+$ git status
+On branch master
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	README.txt
+	index.html
+	secondfile.txt
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+##### Q32
+$ git add secondfile.txt
+$ git status
+On branch master
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+	new file:   secondfile.txt
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	README.txt
+	index.html
+
+
+##### Q33-34
+$ git rm --cached secondfile.txt
+rm 'secondfile.txt'
+$ git add *.txt
+$ git status
+On branch master
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+	new file:   README.txt
+	new file:   secondfile.txt
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	index.html
+
+
+##### Q35
+$ git add .
+$ git status
+On branch master
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+	new file:   README.txt
+	new file:   index.html
+	new file:   secondfile.txt
+
+
+##### Q36
+$ git commit
+Aborting commit due to empty commit message.
+[code retour 1]
+$ git status
+On branch master
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+	new file:   README.txt
+	new file:   index.html
+	new file:   secondfile.txt
+
+$ git commit
+--- contenu ouvert dans l'editeur ---
+     1	
+     2	# Please enter the commit message for your changes. Lines starting
+     3	# with '#' will be ignored, and an empty message aborts the commit.
+     4	#
+     5	# On branch master
+     6	#
+     7	# Initial commit
+     8	#
+     9	# Changes to be committed:
+    10	#	new file:   README.txt
+    11	#	new file:   index.html
+    12	#	new file:   secondfile.txt
+    13	#
+--- fin ---
+[master (root-commit) 3d6d261] Initial commit
+ 3 files changed, 3 insertions(+)
+ create mode 100644 README.txt
+ create mode 100644 index.html
+ create mode 100644 secondfile.txt
+$ git log --format=%B
+Initial commit
+
+$ git status
+On branch master
+nothing to commit, working tree clean
+
+##### Q37
+$ echo 'Une nouvelle ligne' >> README.txt
+$ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   README.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+##### Q38
+$ git commit
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   README.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+[code retour 1]
+
+##### Q39-40
+$ git add *
+$ git commit -m 'Readme file was changed'
+[master ad8b389] Readme file was changed
+ 1 file changed, 1 insertion(+)
+$ git status
+On branch master
+nothing to commit, working tree clean
+
+##### Q41-43
+$ touch .gitignore
+$ echo 'debug software' > log.txt
+$ git status
+On branch master
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	.gitignore
+	log.txt
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+##### Q44-45
+$ echo 'Log.txt' > .gitignore
+$ git status
+On branch master
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	.gitignore
+	log.txt
+
+nothing added to commit but untracked files present (use "git add" to track)
+$ git -c core.ignorecase=true status --short
+?? .gitignore
+$ echo 'log.txt' > .gitignore
+$ git status
+On branch master
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	.gitignore
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+##### Q46
+$ mkdir Build
+$ git status
+On branch master
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	.gitignore
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+##### Q47-48
+$ echo 'conf' > Build/conf.txt
+$ git status
+On branch master
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	.gitignore
+	Build/
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+##### Q49-50
+$ echo '/Build' >> .gitignore
+$ cat .gitignore
+log.txt
+/Build
+$ git status
+On branch master
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	.gitignore
+
+nothing added to commit but untracked files present (use "git add" to track)
+$ git add
+Nothing specified, nothing added.
+hint: Maybe you wanted to say 'git add .'?
+hint: Turn this message off by running
+hint: "git config advice.addEmptyPathspec false"
+$ git add .
+$ git commit -m 'changed'
+[master ef5d00d] changed
+ 1 file changed, 2 insertions(+)
+ create mode 100644 .gitignore
+
+##### Q51
+$ git branch firstBranch
+$ git status
+On branch master
+nothing to commit, working tree clean
+$ git branch
+  firstBranch
+* master
+
+##### Q52
+$ git checkout firstBranch
+Switched to branch 'firstBranch'
+
+##### Q53-55
+$ echo '<h1>Second</h1>' > Secondhtlmfile.html
+$ echo '<p>Modification depuis firstBranch</p>' >> index.html
+$ git status
+On branch firstBranch
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   index.html
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	Secondhtlmfile.html
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+##### Q56
+$ git add
+Nothing specified, nothing added.
+hint: Maybe you wanted to say 'git add .'?
+hint: Turn this message off by running
+hint: "git config advice.addEmptyPathspec false"
+$ git add .
+$ git commit -m 'from branch'
+[firstBranch 94c85aa] from branch
+ 2 files changed, 2 insertions(+)
+ create mode 100644 Secondhtlmfile.html
+
+##### Q57
+$ git checkout master
+Switched to branch 'master'
+$ ls
+Build
+README.txt
+index.html
+log.txt
+secondfile.txt
+$ cat index.html
+<h1>Hello Git</h1>
+
+##### Q58
+$ git checkout firstBranch
+Switched to branch 'firstBranch'
+$ ls
+Build
+README.txt
+Secondhtlmfile.html
+index.html
+log.txt
+secondfile.txt
+$ cat index.html
+<h1>Hello Git</h1>
+<p>Modification depuis firstBranch</p>
+
+##### Q59
+$ git merge firstBranch
+Already up to date.
+$ git checkout master
+Switched to branch 'master'
+$ git merge firstBranch
+Updating ef5d00d..94c85aa
+Fast-forward
+ Secondhtlmfile.html | 1 +
+ index.html          | 1 +
+ 2 files changed, 2 insertions(+)
+ create mode 100644 Secondhtlmfile.html
+$ ls
+Build
+README.txt
+Secondhtlmfile.html
+index.html
+log.txt
+secondfile.txt
+$ cat index.html
+<h1>Hello Git</h1>
+<p>Modification depuis firstBranch</p>
+$ git log --oneline --graph --all
+* 94c85aa from branch
+* ef5d00d changed
+* ad8b389 Readme file was changed
+* 3d6d261 Initial commit
+
+##### Q59 variante no-ff
+$ git merge --no-ff firstBranch
+Merge made by the 'ort' strategy.
+ Secondhtlmfile.html | 1 +
+ index.html          | 1 +
+ 2 files changed, 2 insertions(+)
+ create mode 100644 Secondhtlmfile.html
+$ git log --oneline --graph
+*   bc7b1cb Merge branch 'firstBranch'
+|\  
+| * 94c85aa from branch
+|/  
+* ef5d00d changed
+* ad8b389 Readme file was changed
+* 3d6d261 Initial commit
+
+############ PARTIE 2 (depot distant simule: depot nu local)
+
+##### P2 Q5
+$ git remote
+
+##### Q6-8
+$ git remote add origin ~/distant.git
+$ git remote
+origin
+$ git remote -v
+origin	~/distant.git (fetch)
+origin	~/distant.git (push)
+
+##### Q9
+$ git push -u origin master
+To ~/distant.git
+ * [new branch]      master -> master
+branch 'master' set up to track 'origin/master'.
+
+##### Q13-16
+$ echo 'Ligne ajoutee dans la partie 2' >> README.txt
+$ git add README.txt
+$ git commit -m 'Update README.txt'
+[master 25ce334] Update README.txt
+ 1 file changed, 1 insertion(+)
+$ git status
+On branch master
+Your branch is ahead of 'origin/master' by 1 commit.
+  (use "git push" to publish your local commits)
+
+nothing to commit, working tree clean
+$ git show origin/master:README.txt
+Hi Git, I'm using you
+Une nouvelle ligne
+
+##### Q17
+$ git push
+To ~/distant.git
+   94c85aa..25ce334  master -> master
+$ git show origin/master:README.txt
+Hi Git, I'm using you
+Une nouvelle ligne
+Ligne ajoutee dans la partie 2
+
+##### Q18-19
+$ git mv README.txt README.md
+$ echo '<h1>My App </h1>' >> README.md
+$ git add README.md
+$ git commit -m 'Rename README to markdown'
+[master 02c8f15] Rename README to markdown
+ 1 file changed, 1 insertion(+)
+ rename README.txt => README.md (80%)
+$ git push
+To ~/distant.git
+   25ce334..02c8f15  master -> master
+
+##### Q20-24
+$ mkdir ../clone
+$ cd ../clone
+$ git clone ~/distant.git HelloGit
+Cloning into 'HelloGit'...
+done.
+$ ls -A HelloGit
+.git
+.gitignore
+README.md
+Secondhtlmfile.html
+index.html
+secondfile.txt
+$ cd HelloGit
+$ git branch -a
+* master
+  remotes/origin/HEAD -> origin/master
+  remotes/origin/master
+
+##### Q26
+$ git pull
+From ~/distant
+   02c8f15..5ee6c9f  master     -> origin/master
+Updating 02c8f15..5ee6c9f
+Fast-forward
+ index.html | 1 +
+ 1 file changed, 1 insertion(+)
+$ cat index.html
+<h1>Hello Git</h1>
+<p>Modification depuis firstBranch</p>
+<p>Modification en ligne</p>
+
+##### Q27
+$ git pull
+Already up to date.
+
+##### Q28
+$ git log
+commit 5ee6c9fa70352c2bbcc58254bb6bc218d7c92ad6
+Author: abdessamad <167857821+Eljazou@users.noreply.github.com>
+Date:   Thu Dec 24 14:27:49 2026 +0000
+
+    Update index.html
+
+commit 02c8f1550caeb0528501967985a9196704e8aef3
+Author: abdessamad <167857821+Eljazou@users.noreply.github.com>
+Date:   Thu Dec 24 14:27:49 2026 +0000
+
+    Rename README to markdown
+
+commit 25ce334e934e751eb848817a6d903c06a1875968
+Author: abdessamad <167857821+Eljazou@users.noreply.github.com>
+Date:   Thu Dec 24 14:27:49 2026 +0000
+
+    Update README.txt
+
+commit 94c85aa902451c0e4c9718197ca32773424a8218
+Author: abdessamad <167857821+Eljazou@users.noreply.github.com>
+Date:   Thu Dec 24 14:27:49 2026 +0000
+
+    from branch
+
+commit ef5d00d0532e95f194fcde761967d2263010522e
+Author: abdessamad <167857821+Eljazou@users.noreply.github.com>
+Date:   Thu Dec 24 14:27:48 2026 +0000
+
+    changed
+
+commit ad8b389bb6a6907d7d68632c0e11d9d28763285d
+Author: abdessamad <167857821+Eljazou@users.noreply.github.com>
+Date:   Thu Dec 24 14:27:48 2026 +0000
+
+    Readme file was changed
+
+commit 3d6d26124d9dc7e3fd4cd6fdd8328b19c76c926b
+Author: abdessamad <167857821+Eljazou@users.noreply.github.com>
+Date:   Thu Dec 24 14:27:48 2026 +0000
+
+    Initial commit
+
+##### Q29
+$ git log index.html
+commit 5ee6c9fa70352c2bbcc58254bb6bc218d7c92ad6
+Author: abdessamad <167857821+Eljazou@users.noreply.github.com>
+Date:   Thu Dec 24 14:27:49 2026 +0000
+
+    Update index.html
+
+commit 94c85aa902451c0e4c9718197ca32773424a8218
+Author: abdessamad <167857821+Eljazou@users.noreply.github.com>
+Date:   Thu Dec 24 14:27:49 2026 +0000
+
+    from branch
+
+commit 3d6d26124d9dc7e3fd4cd6fdd8328b19c76c926b
+Author: abdessamad <167857821+Eljazou@users.noreply.github.com>
+Date:   Thu Dec 24 14:27:48 2026 +0000
+
+    Initial commit
+
+##### Q30
+$ git log --oneline
+5ee6c9f Update index.html
+02c8f15 Rename README to markdown
+25ce334 Update README.txt
+94c85aa from branch
+ef5d00d changed
+ad8b389 Readme file was changed
+3d6d261 Initial commit
+
+##### Q31
+$ git log --graph
+* commit 5ee6c9fa70352c2bbcc58254bb6bc218d7c92ad6
+| Author: abdessamad <167857821+Eljazou@users.noreply.github.com>
+| Date:   Thu Dec 24 14:27:49 2026 +0000
+| 
+|     Update index.html
+| 
+* commit 02c8f1550caeb0528501967985a9196704e8aef3
+| Author: abdessamad <167857821+Eljazou@users.noreply.github.com>
+| Date:   Thu Dec 24 14:27:49 2026 +0000
+| 
+|     Rename README to markdown
+| 
+* commit 25ce334e934e751eb848817a6d903c06a1875968
+| Author: abdessamad <167857821+Eljazou@users.noreply.github.com>
+| Date:   Thu Dec 24 14:27:49 2026 +0000
+| 
+|     Update README.txt
+| 
+* commit 94c85aa902451c0e4c9718197ca32773424a8218
+| Author: abdessamad <167857821+Eljazou@users.noreply.github.com>
+| Date:   Thu Dec 24 14:27:49 2026 +0000
+| 
+|     from branch
+| 
+* commit ef5d00d0532e95f194fcde761967d2263010522e
+| Author: abdessamad <167857821+Eljazou@users.noreply.github.com>
+| Date:   Thu Dec 24 14:27:48 2026 +0000
+| 
+|     changed
+| 
+* commit ad8b389bb6a6907d7d68632c0e11d9d28763285d
+| Author: abdessamad <167857821+Eljazou@users.noreply.github.com>
+| Date:   Thu Dec 24 14:27:48 2026 +0000
+| 
+|     Readme file was changed
+| 
+* commit 3d6d26124d9dc7e3fd4cd6fdd8328b19c76c926b
+  Author: abdessamad <167857821+Eljazou@users.noreply.github.com>
+  Date:   Thu Dec 24 14:27:48 2026 +0000
+  
+      Initial commit
+
+##### Q32
+$ git log --oneline --graph
+* 5ee6c9f Update index.html
+* 02c8f15 Rename README to markdown
+* 25ce334 Update README.txt
+* 94c85aa from branch
+* ef5d00d changed
+* ad8b389 Readme file was changed
+* 3d6d261 Initial commit
+
+##### Q33
+$ git log -1
+commit 5ee6c9fa70352c2bbcc58254bb6bc218d7c92ad6
+Author: abdessamad <167857821+Eljazou@users.noreply.github.com>
+Date:   Thu Dec 24 14:27:49 2026 +0000
+
+    Update index.html
