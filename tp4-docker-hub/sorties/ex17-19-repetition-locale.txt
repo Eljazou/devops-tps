@@ -1,0 +1,82 @@
+$ docker commit -m "Page d'accueil personnalisée" web localhost:5000/nginx-perso:1.0
+sha256:7598e26cfb9331ddb6c0e064fce4bb1b12dca3105f7da56173810d4f496d38ca
+
+$ docker images
+IMAGE                            ID             DISK USAGE   CONTENT SIZE   EXTRA
+alpine:latest                    deacde40308b       13.1MB         3.97MB        
+hello-world:latest               8c1bdbe92e92       25.9kB         9.49kB   U    
+localhost:5000/nginx-perso:1.0   7598e26cfb93        102MB         28.8MB        
+nginx:alpine                     25a0ee122bb0        103MB         29.7MB   U    
+registry:2                       a3d8aaa63ed8       37.4MB         10.3MB   U    
+ubuntu:24.04                     541f4bc68ba6        119MB         31.7MB        
+
+$ docker history localhost:5000/nginx-perso:1.0
+IMAGE          CREATED                  CREATED BY                                      SIZE      COMMENT
+7598e26cfb93   Less than a second ago   nginx -g daemon off;                            65.5kB    Page d'accueil personnalisée
+25a0ee122bb0   2 weeks ago              RUN /bin/sh -c set -x     && apkArch="$(cat …   52.3MB    buildkit.dockerfile.v0
+<missing>      2 weeks ago              ENV ACME_VERSION=0.4.2                          0B        buildkit.dockerfile.v0
+<missing>      2 weeks ago              ENV NJS_RELEASE=1                               0B        buildkit.dockerfile.v0
+<missing>      2 weeks ago              ENV NJS_VERSION=1.0.2                           0B        buildkit.dockerfile.v0
+<missing>      2 weeks ago              CMD ["nginx" "-g" "daemon off;"]                0B        buildkit.dockerfile.v0
+<missing>      2 weeks ago              STOPSIGNAL SIGQUIT                              0B        buildkit.dockerfile.v0
+<missing>      2 weeks ago              EXPOSE map[80/tcp:{}]                           0B        buildkit.dockerfile.v0
+<missing>      2 weeks ago              ENTRYPOINT ["/docker-entrypoint.sh"]            0B        buildkit.dockerfile.v0
+<missing>      2 weeks ago              COPY 30-tune-worker-processes.sh /docker-ent…   16.4kB    buildkit.dockerfile.v0
+<missing>      2 weeks ago              COPY 20-envsubst-on-templates.sh /docker-ent…   12.3kB    buildkit.dockerfile.v0
+<missing>      2 weeks ago              COPY 15-local-resolvers.envsh /docker-entryp…   12.3kB    buildkit.dockerfile.v0
+<missing>      2 weeks ago              COPY 10-listen-on-ipv6-by-default.sh /docker…   12.3kB    buildkit.dockerfile.v0
+<missing>      2 weeks ago              COPY docker-entrypoint.sh / # buildkit          8.19kB    buildkit.dockerfile.v0
+<missing>      2 weeks ago              RUN /bin/sh -c set -x     && addgroup -g 101…   11.9MB    buildkit.dockerfile.v0
+<missing>      2 weeks ago              ENV DYNPKG_RELEASE=1                            0B        buildkit.dockerfile.v0
+<missing>      2 weeks ago              ENV PKG_RELEASE=1                               0B        buildkit.dockerfile.v0
+<missing>      2 weeks ago              ENV NGINX_VERSION=1.31.11                       0B        buildkit.dockerfile.v0
+<missing>      2 weeks ago              LABEL maintainer=NGINX Docker Maintainers <d…   0B        buildkit.dockerfile.v0
+<missing>      6 weeks ago              CMD ["/bin/sh"]                                 0B        buildkit.dockerfile.v0
+<missing>      6 weeks ago              ADD alpine-minirootfs-3.24.4-x86_64.tar.gz /…   9.09MB    buildkit.dockerfile.v0
+
+$ docker push localhost:5000/nginx-perso:1.0
+The push refers to repository [localhost:5000/nginx-perso]
+881fc932939e: Pushed
+430378e043df: Pushed
+a9c6fa43bf1a: Pushed
+efd59dbee6cb: Pushed
+1dbf173d44d8: Pushed
+f4ebd0cf1851: Pushed
+d72716520005: Pushed
+a396af27392d: Pushed
+2059805b74b5: Pushed
+1.0: digest: sha256:7598e26cfb9331ddb6c0e064fce4bb1b12dca3105f7da56173810d4f496d38ca size: 2255
+
+$ docker rmi localhost:5000/nginx-perso:1.0
+Untagged: localhost:5000/nginx-perso:1.0
+Deleted: sha256:7598e26cfb9331ddb6c0e064fce4bb1b12dca3105f7da56173810d4f496d38ca
+
+$ docker run -d --name voisin-web -p 8083:80 localhost:5000/nginx-perso:1.0
+Unable to find image 'localhost:5000/nginx-perso:1.0' locally
+1.0: Pulling from nginx-perso
+a396af27392d: Pulling fs layer
+881fc932939e: Pulling fs layer
+430378e043df: Pulling fs layer
+efd59dbee6cb: Pulling fs layer
+a9c6fa43bf1a: Pulling fs layer
+f4ebd0cf1851: Pulling fs layer
+1dbf173d44d8: Pulling fs layer
+2059805b74b5: Pulling fs layer
+d72716520005: Pulling fs layer
+a396af27392d: Download complete
+efd59dbee6cb: Already exists
+a9c6fa43bf1a: Already exists
+1dbf173d44d8: Already exists
+f4ebd0cf1851: Already exists
+d72716520005: Already exists
+881fc932939e: Already exists
+430378e043df: Already exists
+2059805b74b5: Already exists
+a396af27392d: Pull complete
+Digest: sha256:7598e26cfb9331ddb6c0e064fce4bb1b12dca3105f7da56173810d4f496d38ca
+Status: Downloaded newer image for localhost:5000/nginx-perso:1.0
+301685cc742be8889971ddc8aa31916be609408ff0853b1a10f912764b53b351
+
+$ curl -s http://localhost:8083
+<h1>Bonjour depuis mon conteneur</h1>
+
