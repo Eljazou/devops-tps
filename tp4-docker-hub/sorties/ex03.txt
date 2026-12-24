@@ -1,0 +1,91 @@
+$ docker search --limit 5 nginx
+NAME                              DESCRIPTION                                     STARS     OFFICIAL
+nginx                             Official build of Nginx.                        21451     [OK]
+nginx/nginx-ingress               NGINX and  NGINX Plus Ingress Controllers fo…   124       
+nginx/nginx-prometheus-exporter   NGINX Prometheus Exporter for NGINX and NGIN…   53        
+nginx/nginx-unprivileged          Unprivileged NGINX images                       6         
+nginx/nginx-ingress-operator      NGINX Ingress Operator for NGINX and NGINX P…   5         
+[code de sortie : 0]
+
+$ docker pull nginx:alpine
+alpine: Pulling from library/nginx
+2059805b74b5: Pulling fs layer
+efd59dbee6cb: Pulling fs layer
+a9c6fa43bf1a: Pulling fs layer
+881fc932939e: Pulling fs layer
+430378e043df: Pulling fs layer
+d72716520005: Pulling fs layer
+1dbf173d44d8: Pulling fs layer
+f4ebd0cf1851: Pulling fs layer
+efd59dbee6cb: Download complete
+176c7c726bc3: Download complete
+a9c6fa43bf1a: Download complete
+430378e043df: Download complete
+881fc932939e: Download complete
+d72716520005: Download complete
+881fc932939e: Pull complete
+4778aed48e94: Download complete
+f4ebd0cf1851: Download complete
+a9c6fa43bf1a: Pull complete
+430378e043df: Pull complete
+efd59dbee6cb: Pull complete
+d72716520005: Pull complete
+f4ebd0cf1851: Pull complete
+1dbf173d44d8: Download complete
+1dbf173d44d8: Pull complete
+2059805b74b5: Download complete
+2059805b74b5: Pull complete
+Digest: sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8
+Status: Downloaded newer image for nginx:alpine
+docker.io/library/nginx:alpine
+[code de sortie : 0]
+
+$ docker pull nginx:latest
+latest: Pulling from library/nginx
+5a65bce0453a: Pulling fs layer
+d91fe17b82dc: Pulling fs layer
+220eb3f9e8fb: Pulling fs layer
+147fd8b14fd0: Pulling fs layer
+ab565037da21: Pulling fs layer
+c87a3ba02c07: Pulling fs layer
+95e67d9a68c4: Pulling fs layer
+181cb2a0ac2e: Download complete
+5a65bce0453a: Download complete
+147fd8b14fd0: Download complete
+ab565037da21: Download complete
+c87a3ba02c07: Download complete
+220eb3f9e8fb: Download complete
+4ece191c0996: Download complete
+95e67d9a68c4: Download complete
+d91fe17b82dc: Download complete
+95e67d9a68c4: Pull complete
+147fd8b14fd0: Pull complete
+ab565037da21: Pull complete
+d91fe17b82dc: Pull complete
+5a65bce0453a: Pull complete
+c87a3ba02c07: Pull complete
+220eb3f9e8fb: Pull complete
+Digest: sha256:d7651a0bea498cc758e97b83fd83bfd43971169f4a5ef8009ccda1cec48813e7
+Status: Downloaded newer image for nginx:latest
+docker.io/library/nginx:latest
+[code de sortie : 0]
+
+$ docker images
+IMAGE                             ID             DISK USAGE   CONTENT SIZE   EXTRA
+apache/kafka:4.1.0                bff074a5d005        678MB          236MB   U    
+confluentinc/cp-kafka:7.3.0       06e5d17d6c51        1.3GB          429MB   U    
+confluentinc/cp-zookeeper:7.3.0   3ace7c3475a5        1.3GB          429MB   U    
+debian:bookworm-slim              8fc23199a669        116MB         30.6MB        
+dpage/pgadmin4:latest             3591b3d02910        627MB          160MB   U    
+emsi-backend-agentic:latest       905963eab38e        2.9GB          667MB   U    
+hello-world:latest                8c1bdbe92e92       25.9kB         9.49kB   U    
+nginx:alpine                      25a0ee122bb0        103MB         29.7MB        
+nginx:latest                      d7651a0bea49        244MB         66.9MB        
+odoo:17.0                         8779f8157ddc       2.75GB          654MB   U    
+postgres:16                       1beaa3084eee        642MB          166MB   U    
+qdrant/qdrant:latest              d277592721d2        287MB         78.7MB   U    
+quay.io/keycloak/keycloak:26.8    787cf57bff6f        751MB          265MB   U    
+redis:7-alpine                    7f7d30b7fdd0       58.5MB         16.9MB        
+ubuntu:24.04                      541f4bc68ba6        119MB         31.7MB        
+[code de sortie : 0]
+

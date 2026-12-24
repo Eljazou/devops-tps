@@ -1,0 +1,20 @@
+$ docker run --name essai alpine sh -c "echo important > /donnee.txt"
+Unable to find image 'alpine:latest' locally
+latest: Pulling from library/alpine
+da0a1c98e295: Pulling fs layer
+3110d30f97bb: Download complete
+19992df94a42: Download complete
+da0a1c98e295: Download complete
+da0a1c98e295: Pull complete
+Digest: sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
+Status: Downloaded newer image for alpine:latest
+[code de sortie : 0]
+
+$ docker rm essai
+essai
+[code de sortie : 0]
+
+$ docker run --rm alpine cat /donnee.txt
+cat: can't open '/donnee.txt': No such file or directory
+[code de sortie : 1]
+

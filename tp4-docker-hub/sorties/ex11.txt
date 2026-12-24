@@ -1,0 +1,46 @@
+$ docker volume create donnees
+donnees
+[code de sortie : 0]
+
+$ docker run --rm -v donnees:/data alpine sh -c "echo note persistante > /data/note.txt"
+[code de sortie : 0]
+
+$ docker run --rm -v donnees:/data alpine cat /data/note.txt
+note persistante
+[code de sortie : 0]
+
+$ docker volume ls
+DRIVER    VOLUME NAME
+local     01f0e930eddfe0729a984086e33f5f8d0d01717da94ae9a6a3d897dffddedddc
+local     4db66b20961cd4f755b98749fc6544349a2946600641542fa2be59e77c303971
+local     9f8aeda60ca429586c87d8cf7c93e8a2e346df5026497da4180ec059d2ec4066
+local     43e449d0047da88f84471180e5b6fcbbfd498a49c22477bc75fcffe2e55e84c8
+local     16888e6fbef53f79f624b8493cd69e01bd303b72c432dce3b3b050c5f404bf70
+local     93470d3399c9039afd9b40d915aac27dbf2d459012eda603ff987a3ac8ab9f47
+local     a8cee15d1745e04936429c14866caccc4e78e4a7ad9cde4582ac909f74c902e2
+local     b4082eaad06bd31af7552512303c5411093a68502d7d9dff20cad6017a66ba16
+local     backend_agentic_hf_cache
+local     bb46f15efb72db2410e8acba5ae6e4f14c1a2eecb394325ca25e1011ac8f1d57
+local     bc0000ba3b0428116cfbe4646af40ce4edb201ffa74b1782829acc6bf4f3e657
+local     d541dce0b7fb229d96a5f18cb19d2191a723ac520e451246f390b7454ea55a74
+local     donnees
+local     odoo-docker_odoo-db-data
+local     odoo-docker_odoo-web-data
+local     roombook_pgdata
+local     roombook_redisdata
+[code de sortie : 0]
+
+$ docker volume inspect donnees
+[
+    {
+        "CreatedAt": "2026-12-24T14:36:07Z",
+        "Driver": "local",
+        "Labels": null,
+        "Mountpoint": "/var/lib/docker/volumes/donnees/_data",
+        "Name": "donnees",
+        "Options": null,
+        "Scope": "local"
+    }
+]
+[code de sortie : 0]
+

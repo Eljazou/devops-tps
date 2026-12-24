@@ -1,0 +1,50 @@
+$ docker run -d --name web2 -p 8081:80 nginx:alpine
+cf3a1dde1a7534669ad8eceec443757e12a8e1523595f28aef372cafb48ebfe2
+[code de sortie : 0]
+
+$ docker stop web2
+web2
+[code de sortie : 0]
+
+$ docker ps
+CONTAINER ID   IMAGE                             COMMAND                  CREATED          STATUS                                     PORTS                                                             NAMES
+43cb1f7f3931   nginx:alpine                      "/docker-entrypoint.…"   7 seconds ago    Up 7 seconds                               0.0.0.0:8080->80/tcp, [::]:8080->80/tcp                           web
+7a74224cf6ee   nginx:alpine                      "/docker-entrypoint.…"   12 seconds ago   Up Less than a second (health: starting)   0.0.0.0:8000->80/tcp, [::]:8000->80/tcp                           roombook-proxy-1
+fb1db15a620b   abdessamademsi/roombook-api:1.0   "gunicorn --bind 0.0…"   13 seconds ago   Up 6 seconds (healthy)                     5000/tcp                                                          roombook-api-1
+f85cdcdcc11c   postgres:16                       "docker-entrypoint.s…"   13 seconds ago   Up 12 seconds (healthy)                    5432/tcp                                                          roombook-db-1
+e04f25e25e93   redis:7-alpine                    "docker-entrypoint.s…"   13 seconds ago   Up 11 seconds (healthy)                    6379/tcp                                                          roombook-cache-1
+c5a915d828f3   qdrant/qdrant:latest              "./entrypoint.sh"        5 weeks ago      Up About a minute                          0.0.0.0:6333-6334->6333-6334/tcp, [::]:6333-6334->6333-6334/tcp   emsi-qdrant
+[code de sortie : 0]
+
+$ docker ps -a
+CONTAINER ID   IMAGE                             COMMAND                  CREATED              STATUS                                     PORTS                                                             NAMES
+cf3a1dde1a75   nginx:alpine                      "/docker-entrypoint.…"   2 seconds ago        Exited (0) 1 second ago                                                                                      web2
+43cb1f7f3931   nginx:alpine                      "/docker-entrypoint.…"   7 seconds ago        Up 7 seconds                               0.0.0.0:8080->80/tcp, [::]:8080->80/tcp                           web
+7a74224cf6ee   nginx:alpine                      "/docker-entrypoint.…"   12 seconds ago       Up Less than a second (health: starting)   0.0.0.0:8000->80/tcp, [::]:8000->80/tcp                           roombook-proxy-1
+fb1db15a620b   abdessamademsi/roombook-api:1.0   "gunicorn --bind 0.0…"   13 seconds ago       Up 6 seconds (healthy)                     5000/tcp                                                          roombook-api-1
+f85cdcdcc11c   postgres:16                       "docker-entrypoint.s…"   13 seconds ago       Up 12 seconds (healthy)                    5432/tcp                                                          roombook-db-1
+e04f25e25e93   redis:7-alpine                    "docker-entrypoint.s…"   13 seconds ago       Up 12 seconds (healthy)                    6379/tcp                                                          roombook-cache-1
+43469d880530   hello-world                       "/hello"                 About a minute ago   Exited (0) About a minute ago                                                                                tp4-hello
+8f8179c3313e   apache/kafka:4.1.0                "/__cacert_entrypoin…"   2 days ago           Exited (255) About a minute ago            0.0.0.0:9092->9092/tcp                                            ebank-kafka
+704a51f87ca5   quay.io/keycloak/keycloak:26.8    "/opt/keycloak/bin/k…"   2 days ago           Exited (255) About a minute ago            8443/tcp, 0.0.0.0:8080->8080/tcp, 9000/tcp                        ebank-keycloak
+e5e123150c80   odoo:17.0                         "/entrypoint.sh odoo…"   12 days ago          Exited (255) 12 days ago                   0.0.0.0:8069->8069/tcp, 8071-8072/tcp                             odoo_app
+672c4b33aa59   dpage/pgadmin4                    "/entrypoint.sh"         2 weeks ago          Exited (255) 12 days ago                   443/tcp, 0.0.0.0:5050->80/tcp                                     odoo_pgadmin
+695b0c4e175c   postgres:16                       "docker-entrypoint.s…"   2 weeks ago          Exited (255) 12 days ago                   0.0.0.0:5432->5432/tcp                                            odoo_db
+7b509a8bfc81   emsi-backend-agentic              "uvicorn app.main:ap…"   4 weeks ago          Exited (0) 4 weeks ago                                                                                       emsi-backend
+da527053b3f7   confluentinc/cp-kafka:7.3.0       "/etc/confluent/dock…"   4 weeks ago          Exited (255) 4 weeks ago                   0.0.0.0:9092->9092/tcp                                            bdcc-kafka-broker
+64a8a290fb6c   confluentinc/cp-zookeeper:7.3.0   "/etc/confluent/dock…"   4 weeks ago          Exited (255) 4 weeks ago                   2181/tcp, 2888/tcp, 3888/tcp                                      bdcc-zookeeper
+c5a915d828f3   qdrant/qdrant:latest              "./entrypoint.sh"        5 weeks ago          Up About a minute                          0.0.0.0:6333-6334->6333-6334/tcp, [::]:6333-6334->6333-6334/tcp   emsi-qdrant
+[code de sortie : 0]
+
+$ docker start web2
+web2
+[code de sortie : 0]
+
+$ docker rm web2
+Error response from daemon: cannot remove container "web2": container is running: stop the container before removing or force remove
+[code de sortie : 1]
+
+$ docker rm -f web2
+web2
+[code de sortie : 0]
+

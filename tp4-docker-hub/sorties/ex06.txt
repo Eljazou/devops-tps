@@ -1,0 +1,53 @@
+$ docker run -d --name web -p 8080:80 nginx:alpine
+43cb1f7f393172196a7589745838139cee6d2ba9b3c8ea7ac0ffef61cdf774c5
+[code de sortie : 0]
+
+$ docker ps
+CONTAINER ID   IMAGE                             COMMAND                  CREATED         STATUS                           PORTS                                                             NAMES
+43cb1f7f3931   nginx:alpine                      "/docker-entrypoint.…"   3 seconds ago   Up 2 seconds                     0.0.0.0:8080->80/tcp, [::]:8080->80/tcp                           web
+fb1db15a620b   abdessamademsi/roombook-api:1.0   "gunicorn --bind 0.0…"   9 seconds ago   Up 1 second (health: starting)   5000/tcp                                                          roombook-api-1
+f85cdcdcc11c   postgres:16                       "docker-entrypoint.s…"   9 seconds ago   Up 7 seconds (healthy)           5432/tcp                                                          roombook-db-1
+e04f25e25e93   redis:7-alpine                    "docker-entrypoint.s…"   9 seconds ago   Up 7 seconds (healthy)           6379/tcp                                                          roombook-cache-1
+c5a915d828f3   qdrant/qdrant:latest              "./entrypoint.sh"        5 weeks ago     Up About a minute                0.0.0.0:6333-6334->6333-6334/tcp, [::]:6333-6334->6333-6334/tcp   emsi-qdrant
+[code de sortie : 0]
+
+$ curl.exe -si http://localhost:8080
+HTTP/1.1 200 OK
+Server: nginx/1.31.11
+Date: Thu, 24 Dec 2026 14:35:55 GMT
+Content-Type: text/html
+Content-Length: 896
+Last-Modified: Wed, 02 Dec 2026 18:21:47 GMT
+Connection: keep-alive
+ETag: "6b1061bb-380"
+Accept-Ranges: bytes
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Welcome to nginx!</title>
+<style>
+html { color-scheme: light dark; }
+body { width: 35em; margin: 0 auto;
+font-family: Tahoma, Verdana, Arial, sans-serif; }
+</style>
+</head>
+<body>
+<h1>Welcome to nginx!</h1>
+<p>If you see this page, nginx is successfully installed and working.
+Further configuration is required for the web server, reverse proxy, 
+API gateway, load balancer, content cache, or other features.</p>
+
+<p>For online documentation and support please refer to
+<a href="https://nginx.org/">nginx.org</a>.<br/>
+To engage with the community please visit
+<a href="https://community.nginx.org/">community.nginx.org</a>.<br/>
+For enterprise grade support, professional services, additional 
+security features and capabilities please refer to
+<a href="https://f5.com/nginx">f5.com/nginx</a>.</p>
+
+<p><em>Thank you for using nginx.</em></p>
+</body>
+</html>
+[code de sortie : 0]
+

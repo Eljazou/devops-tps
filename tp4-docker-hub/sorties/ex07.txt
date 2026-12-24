@@ -1,0 +1,13 @@
+$ docker logs --tail 5 web
+2026/12/24 14:35:52 [notice] 1#1: start worker process 42
+2026/12/24 14:35:52 [notice] 1#1: start worker process 43
+2026/12/24 14:35:52 [notice] 1#1: start worker process 44
+2026/12/24 14:35:52 [notice] 1#1: start worker process 45
+172.17.0.1 - - [24/Dec/2026:14:35:55 +0000] "GET / HTTP/1.1" 200 896 "-" "curl/8.16.0" "-"
+[code de sortie : 0]
+
+$ docker stats --no-stream web
+CONTAINER ID   NAME      CPU %     MEM USAGE / LIMIT    MEM %     NET I/O           BLOCK I/O     PIDS
+43cb1f7f3931   web       0.00%     13.34MiB / 7.61GiB   0.17%     1.76kB / 1.64kB   0B / 8.19kB   17
+[code de sortie : 0]
+

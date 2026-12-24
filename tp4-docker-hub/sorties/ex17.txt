@@ -1,0 +1,50 @@
+$ docker commit -m "Page d'accueil personnalisée" web nginx-perso:1.0
+sha256:dd5d633c3d164d2f7c50fcf1562d4eb7147aa385ddfc71e6e771dbcf563633a6
+[code de sortie : 0]
+
+$ docker images
+IMAGE                             ID             DISK USAGE   CONTENT SIZE   EXTRA
+abdessamademsi/roombook-api:1.0   69d68c0b39a9        210MB         51.2MB   U    
+alpine:latest                     deacde40308b       13.1MB         3.97MB        
+apache/kafka:4.1.0                bff074a5d005        678MB          236MB   U    
+confluentinc/cp-kafka:7.3.0       06e5d17d6c51        1.3GB          429MB   U    
+confluentinc/cp-zookeeper:7.3.0   3ace7c3475a5        1.3GB          429MB   U    
+debian:bookworm-slim              8fc23199a669        116MB         30.6MB        
+dpage/pgadmin4:latest             3591b3d02910        627MB          160MB   U    
+emsi-backend-agentic:latest       905963eab38e        2.9GB          667MB   U    
+hello-world:latest                8c1bdbe92e92       25.9kB         9.49kB   U    
+nginx-perso:1.0                   dd5d633c3d16        102MB         28.8MB        
+nginx:alpine                      25a0ee122bb0        103MB         29.7MB   U    
+odoo:17.0                         8779f8157ddc       2.75GB          654MB   U    
+postgres:16                       1beaa3084eee        642MB          166MB   U    
+qdrant/qdrant:latest              d277592721d2        287MB         78.7MB   U    
+quay.io/keycloak/keycloak:26.8    787cf57bff6f        751MB          265MB   U    
+redis:7-alpine                    7f7d30b7fdd0       58.5MB         16.9MB   U    
+ubuntu:24.04                      541f4bc68ba6        119MB         31.7MB        
+[code de sortie : 0]
+
+$ docker history nginx-perso:1.0
+IMAGE          CREATED         CREATED BY                                      SIZE      COMMENT
+dd5d633c3d16   2 seconds ago   nginx -g daemon off;                            81.9kB    Page d'accueil personnalisée
+25a0ee122bb0   2 weeks ago     RUN /bin/sh -c set -x     && apkArch="$(cat …   52.3MB    buildkit.dockerfile.v0
+<missing>      2 weeks ago     ENV ACME_VERSION=0.4.2                          0B        buildkit.dockerfile.v0
+<missing>      2 weeks ago     ENV NJS_RELEASE=1                               0B        buildkit.dockerfile.v0
+<missing>      2 weeks ago     ENV NJS_VERSION=1.0.2                           0B        buildkit.dockerfile.v0
+<missing>      2 weeks ago     CMD ["nginx" "-g" "daemon off;"]                0B        buildkit.dockerfile.v0
+<missing>      2 weeks ago     STOPSIGNAL SIGQUIT                              0B        buildkit.dockerfile.v0
+<missing>      2 weeks ago     EXPOSE map[80/tcp:{}]                           0B        buildkit.dockerfile.v0
+<missing>      2 weeks ago     ENTRYPOINT ["/docker-entrypoint.sh"]            0B        buildkit.dockerfile.v0
+<missing>      2 weeks ago     COPY 30-tune-worker-processes.sh /docker-ent…   16.4kB    buildkit.dockerfile.v0
+<missing>      2 weeks ago     COPY 20-envsubst-on-templates.sh /docker-ent…   12.3kB    buildkit.dockerfile.v0
+<missing>      2 weeks ago     COPY 15-local-resolvers.envsh /docker-entryp…   12.3kB    buildkit.dockerfile.v0
+<missing>      2 weeks ago     COPY 10-listen-on-ipv6-by-default.sh /docker…   12.3kB    buildkit.dockerfile.v0
+<missing>      2 weeks ago     COPY docker-entrypoint.sh / # buildkit          8.19kB    buildkit.dockerfile.v0
+<missing>      2 weeks ago     RUN /bin/sh -c set -x     && addgroup -g 101…   11.9MB    buildkit.dockerfile.v0
+<missing>      2 weeks ago     ENV DYNPKG_RELEASE=1                            0B        buildkit.dockerfile.v0
+<missing>      2 weeks ago     ENV PKG_RELEASE=1                               0B        buildkit.dockerfile.v0
+<missing>      2 weeks ago     ENV NGINX_VERSION=1.31.11                       0B        buildkit.dockerfile.v0
+<missing>      2 weeks ago     LABEL maintainer=NGINX Docker Maintainers <d…   0B        buildkit.dockerfile.v0
+<missing>      6 weeks ago     CMD ["/bin/sh"]                                 0B        buildkit.dockerfile.v0
+<missing>      6 weeks ago     ADD alpine-minirootfs-3.24.4-x86_64.tar.gz /…   9.09MB    buildkit.dockerfile.v0
+[code de sortie : 0]
+

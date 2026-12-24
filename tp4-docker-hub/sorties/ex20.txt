@@ -1,0 +1,67 @@
+$ docker rm tp4-hello
+tp4-hello
+[code de sortie : 0]
+
+$ docker volume rm donnees
+donnees
+[code de sortie : 0]
+
+$ docker ps -a
+CONTAINER ID   IMAGE                             COMMAND                  CREATED          STATUS                            PORTS                                                             NAMES
+43cb1f7f3931   nginx:alpine                      "/docker-entrypoint.…"   22 seconds ago   Up 22 seconds                     0.0.0.0:8080->80/tcp, [::]:8080->80/tcp                           web
+7a74224cf6ee   nginx:alpine                      "/docker-entrypoint.…"   27 seconds ago   Up 15 seconds (healthy)           0.0.0.0:8000->80/tcp, [::]:8000->80/tcp                           roombook-proxy-1
+fb1db15a620b   abdessamademsi/roombook-api:1.0   "gunicorn --bind 0.0…"   28 seconds ago   Up 21 seconds (healthy)           5000/tcp                                                          roombook-api-1
+f85cdcdcc11c   postgres:16                       "docker-entrypoint.s…"   28 seconds ago   Up 27 seconds (healthy)           5432/tcp                                                          roombook-db-1
+e04f25e25e93   redis:7-alpine                    "docker-entrypoint.s…"   28 seconds ago   Up 27 seconds (healthy)           6379/tcp                                                          roombook-cache-1
+8f8179c3313e   apache/kafka:4.1.0                "/__cacert_entrypoin…"   2 days ago       Exited (255) About a minute ago   0.0.0.0:9092->9092/tcp                                            ebank-kafka
+704a51f87ca5   quay.io/keycloak/keycloak:26.8    "/opt/keycloak/bin/k…"   2 days ago       Exited (255) About a minute ago   8443/tcp, 0.0.0.0:8080->8080/tcp, 9000/tcp                        ebank-keycloak
+e5e123150c80   odoo:17.0                         "/entrypoint.sh odoo…"   12 days ago      Exited (255) 12 days ago          0.0.0.0:8069->8069/tcp, 8071-8072/tcp                             odoo_app
+672c4b33aa59   dpage/pgadmin4                    "/entrypoint.sh"         2 weeks ago      Exited (255) 12 days ago          443/tcp, 0.0.0.0:5050->80/tcp                                     odoo_pgadmin
+695b0c4e175c   postgres:16                       "docker-entrypoint.s…"   2 weeks ago      Exited (255) 12 days ago          0.0.0.0:5432->5432/tcp                                            odoo_db
+7b509a8bfc81   emsi-backend-agentic              "uvicorn app.main:ap…"   4 weeks ago      Exited (0) 4 weeks ago                                                                              emsi-backend
+da527053b3f7   confluentinc/cp-kafka:7.3.0       "/etc/confluent/dock…"   4 weeks ago      Exited (255) 4 weeks ago          0.0.0.0:9092->9092/tcp                                            bdcc-kafka-broker
+64a8a290fb6c   confluentinc/cp-zookeeper:7.3.0   "/etc/confluent/dock…"   4 weeks ago      Exited (255) 4 weeks ago          2181/tcp, 2888/tcp, 3888/tcp                                      bdcc-zookeeper
+c5a915d828f3   qdrant/qdrant:latest              "./entrypoint.sh"        5 weeks ago      Up About a minute                 0.0.0.0:6333-6334->6333-6334/tcp, [::]:6333-6334->6333-6334/tcp   emsi-qdrant
+[code de sortie : 0]
+
+$ docker volume ls
+DRIVER    VOLUME NAME
+local     01f0e930eddfe0729a984086e33f5f8d0d01717da94ae9a6a3d897dffddedddc
+local     4db66b20961cd4f755b98749fc6544349a2946600641542fa2be59e77c303971
+local     9f8aeda60ca429586c87d8cf7c93e8a2e346df5026497da4180ec059d2ec4066
+local     43e449d0047da88f84471180e5b6fcbbfd498a49c22477bc75fcffe2e55e84c8
+local     16888e6fbef53f79f624b8493cd69e01bd303b72c432dce3b3b050c5f404bf70
+local     93470d3399c9039afd9b40d915aac27dbf2d459012eda603ff987a3ac8ab9f47
+local     a8cee15d1745e04936429c14866caccc4e78e4a7ad9cde4582ac909f74c902e2
+local     b4082eaad06bd31af7552512303c5411093a68502d7d9dff20cad6017a66ba16
+local     backend_agentic_hf_cache
+local     bb46f15efb72db2410e8acba5ae6e4f14c1a2eecb394325ca25e1011ac8f1d57
+local     bc0000ba3b0428116cfbe4646af40ce4edb201ffa74b1782829acc6bf4f3e657
+local     d541dce0b7fb229d96a5f18cb19d2191a723ac520e451246f390b7454ea55a74
+local     odoo-docker_odoo-db-data
+local     odoo-docker_odoo-web-data
+local     roombook_pgdata
+local     roombook_redisdata
+[code de sortie : 0]
+
+$ docker images
+IMAGE                             ID             DISK USAGE   CONTENT SIZE   EXTRA
+abdessamademsi/roombook-api:1.0   69d68c0b39a9        210MB         51.2MB   U    
+alpine:latest                     deacde40308b       13.1MB         3.97MB        
+apache/kafka:4.1.0                bff074a5d005        678MB          236MB   U    
+confluentinc/cp-kafka:7.3.0       06e5d17d6c51        1.3GB          429MB   U    
+confluentinc/cp-zookeeper:7.3.0   3ace7c3475a5        1.3GB          429MB   U    
+debian:bookworm-slim              8fc23199a669        116MB         30.6MB        
+dpage/pgadmin4:latest             3591b3d02910        627MB          160MB   U    
+emsi-backend-agentic:latest       905963eab38e        2.9GB          667MB   U    
+hello-world:latest                8c1bdbe92e92       25.9kB         9.49kB        
+nginx-perso:1.0                   dd5d633c3d16        102MB         28.8MB        
+nginx:alpine                      25a0ee122bb0        103MB         29.7MB   U    
+odoo:17.0                         8779f8157ddc       2.75GB          654MB   U    
+postgres:16                       1beaa3084eee        642MB          166MB   U    
+qdrant/qdrant:latest              d277592721d2        287MB         78.7MB   U    
+quay.io/keycloak/keycloak:26.8    787cf57bff6f        751MB          265MB   U    
+redis:7-alpine                    7f7d30b7fdd0       58.5MB         16.9MB   U    
+ubuntu:24.04                      541f4bc68ba6        119MB         31.7MB        
+[code de sortie : 0]
+
