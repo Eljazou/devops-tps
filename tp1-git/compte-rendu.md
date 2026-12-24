@@ -206,7 +206,7 @@ Essai avec `--no-ff`, sous Linux, dans une copie du dépôt :
 branch 'master' set up to track 'origin/master'.
 ```
 
-GitHub n'accepte plus le mot de passe du compte pour `git push` : se connecter par le navigateur ou utiliser un jeton d'accès. Sur ce PC, le push est passé sans rien demander.
+GitHub n'accepte plus le mot de passe du compte pour `git push` : se connecter par le navigateur ou utiliser un jeton d'accès. Sur ce PC, le push n'a pas été refusé (`credential.helper=manager` gère la connexion).
 
 **Q10. [À faire sur le poste]** Sur la page, les fichiers et l'historique de `master` doivent apparaître. `log.txt` et `Build` sont absents, car ignorés.
 
