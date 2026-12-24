@@ -2,14 +2,14 @@
 
 Module DevOps, Pr. Imane Chlioui
 
-**Environnement des sorties :** PC Windows, Docker Desktop 4.97.0 (moteur 29.9.2, WSL 2), le 24 décembre 2026. Seule la répétition sur registre local (partie 6) vient d'une machine Linux de test. Les sorties complètes sont dans [`sorties/`](sorties/).
+**Environnement des sorties :** PC Windows, Docker Desktop 4.97.0 (moteur 29.9.2, WSL 2), le 24 décembre 2026. La répétition sur registre local et la vérification du téléchargement (partie 6) viennent d'une machine Linux de test. Les sorties complètes sont dans [`sorties/`](sorties/).
 
 | Exercices | État |
 |---|---|
 | 1 à 11, 20 | exécutés |
-| 16 (compte et jeton) | à faire |
-| 17 (commit, tag, push) | commit fait ; push vers Docker Hub à faire |
-| 19 (image d'un camarade) | à faire en binôme ; le pull a été répété sur le registre local |
+| 16 (compte et jeton) | compte `abdessamademsi` ; création du jeton `tp-devops` à confirmer |
+| 17 (commit, tag, push) | fait, image publique |
+| 19 (image d'un camarade) | à faire en binôme ; téléchargement de ma propre image vérifié |
 | 12 à 15, 18 | absents de l'énoncé |
 
 ## Partie 1 : premiers pas
@@ -92,7 +92,16 @@ $ curl -s http://localhost:8080
 
 `docker commit` convient à une démonstration, mais ne garde pas la trace des modifications. Un Dockerfile est reproductible (TP 5).
 
-**Lien de l'image Docker Hub :** _à compléter_
+**Image publiée :** [abdessamademsi/nginx-perso:1.0](https://hub.docker.com/r/abdessamademsi/nginx-perso) (publique). [Sortie du push](sorties/ex17-push.txt)
+
+Vérification depuis une autre machine, sans connexion à Docker Hub : [Sortie](sorties/ex19-verification-pull.txt)
+
+- L'image se télécharge, avec le même digest que celui du push.
+- Cette machine n'a pas d'IPv6, et nginx s'y arrête : `socket() [::]:80 failed (97: Address family not supported by protocol)`. Au premier démarrage sur le PC, le script d'entrée de l'image nginx avait ajouté l'écoute IPv6 à la configuration, et `docker commit` a figé cette modification.
+- Une fois la ligne IPv6 retirée au lancement, la page « Bonjour depuis mon conteneur » s'affiche.
+
+`docker commit` enregistre donc tout l'état du conteneur, y compris des réglages propres à la machine.
+
 **Image du camarade (ex. 19) :** _à compléter_
 
 ## Partie 7 : nettoyage
