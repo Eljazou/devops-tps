@@ -4,9 +4,9 @@ Module DevOps, Pr. Imane Chlioui
 
 ## Conditions de réalisation
 
-- **Partie 1** : réalisée sous Windows avec Git 2.51.1, dans `Desktop\TP1-Git\HelloGit`. Les sorties complètes sont sur le PC, dans `Desktop\TP1-Git\journal-windows.txt`. Les commandes ont été lancées par script.
-- **Essais complémentaires et partie 2** : réalisés sous Linux avec Git 2.43.0 ([journal-commandes.txt](journal-commandes.txt)). GitHub y est **simulé par un dépôt nu local** (`git init --bare`). Ces résultats sont signalés par « sous Linux ».
-- Les étapes marquées **[À faire sur le poste]** (site GitHub, `git gui`, Eclipse, captures) n'ont pas été exécutées. Leur réponse décrit le comportement attendu, à confirmer.
+- **Parties 1 et 2** : réalisées sous Windows avec Git 2.51.1, dans `Desktop\TP1-Git\HelloGit`, et avec le dépôt GitHub privé `Eljazou/HelloGit`. Les sorties complètes sont sur le PC, dans `Desktop\TP1-Git\journal-windows.txt`. Les commandes ont été lancées par script.
+- **Essais complémentaires** : réalisés sous Linux avec Git 2.43.0 et un dépôt distant local ([journal-commandes.txt](journal-commandes.txt)). Ils sont signalés par « sous Linux ».
+- Les étapes marquées **[À faire sur le poste]** (observations visuelles sur GitHub, `git gui`, Eclipse, captures) n'ont pas été exécutées. Leur réponse décrit le comportement attendu, à confirmer.
 - Coquilles de l'énoncé corrigées : `git --version` (sans espace), `--list`, `--edit`, `--global` (deux tirets) et `user.name` (au lieu de `use.name`).
 
 ## Partie 1 : Git en local
@@ -186,9 +186,7 @@ Essai avec `--no-ff`, sous Linux, dans une copie du dépôt :
 
 ## Partie 2 : GitHub
 
-Les sorties ci-dessous viennent du dépôt distant simulé. Les observations sur le site sont **[À faire sur le poste]**.
-
-**Q1-3. [À faire sur le poste]** Créer sur GitHub un dépôt **vide** (sans README, `.gitignore` ni licence), sinon le premier `push` sera refusé.
+**Q1-3.** Le compte existait déjà. Le dépôt privé `HelloGit` a été créé **vide** (sans README, `.gitignore` ni licence). Avec un fichier initial, le premier `push` serait refusé.
 
 **Q4.** La figure citée ne figure pas dans le PDF fourni. En supposant qu'il s'agit de la page d'un dépôt vide, ses sections sont :
 - *Quick setup* : l'adresse du dépôt, en HTTPS ou en SSH ;
@@ -199,7 +197,7 @@ Les sorties ci-dessous viennent du dépôt distant simulé. Les observations sur
 
 **Q6-7.** Après `git remote add origin LIEN`, `git remote` affiche `origin`, le nom local du dépôt distant.
 
-**Q8.** `git remote -v` ajoute l'adresse utilisée pour récupérer (`fetch`) et pour envoyer (`push`).
+**Q8.** `git remote -v` ajoute l'adresse utilisée pour récupérer (`fetch`) et pour envoyer (`push`), ici `https://github.com/Eljazou/HelloGit.git`.
 
 **Q9.** Le push crée la branche distante, et `-u` la lie à la branche locale. Ensuite, `git push` et `git pull` suffisent.
 
@@ -208,9 +206,9 @@ Les sorties ci-dessous viennent du dépôt distant simulé. Les observations sur
 branch 'master' set up to track 'origin/master'.
 ```
 
-GitHub n'accepte plus le mot de passe du compte pour `git push` : se connecter par le navigateur ou utiliser un jeton d'accès.
+GitHub n'accepte plus le mot de passe du compte pour `git push` : se connecter par le navigateur ou utiliser un jeton d'accès. Sur ce PC, le push est passé sans rien demander.
 
-**Q10.** Les fichiers et l'historique de `master` doivent apparaître. `log.txt` et `Build` sont absents, car ignorés.
+**Q10. [À faire sur le poste]** Sur la page, les fichiers et l'historique de `master` doivent apparaître. `log.txt` et `Build` sont absents, car ignorés.
 
 **Q11-12.** Onglets d'un dépôt :
 
@@ -226,18 +224,18 @@ GitHub n'accepte plus le mot de passe du compte pour `git push` : se connecter p
 | Insights | statistiques d'activité |
 | Settings | réglages, accès, suppression |
 
-**Q13-16.** Après modification, `git add` et `git commit`, la version distante n'a pas changé. Le commit est seulement local : `Your branch is ahead of 'origin/master' by 1 commit.`
+**Q13-16.** Après modification, `git add` et `git commit`, la version sur GitHub n'a pas changé (vérifié). Le commit est seulement local : `Your branch is ahead of 'origin/master' by 1 commit.`
 
-**Q17.** Après `git push`, la version distante contient la nouvelle ligne.
+**Q17.** Après `git push`, la version sur GitHub contient la nouvelle ligne (vérifié).
 
-**Q18-19.** `git mv README.txt README.md` renomme le fichier, et Git reconnaît le renommage : `rename README.txt => README.md (80%)`. Sur GitHub, le README doit s'afficher mis en forme sous la liste des fichiers, avec `My App` en titre, car GitHub interprète le Markdown et une partie du HTML.
+**Q18-19.** `git mv README.txt README.md` renomme le fichier, et Git reconnaît le renommage : `rename README.txt => README.md (81%)`. En `.txt`, GitHub affichait le texte brut. En `.md`, il le met en forme : les trois lignes forment un paragraphe et `My App` devient un vrai titre, car GitHub interprète le Markdown et une partie du HTML.
 
 **Q20-24.** `git clone` crée un dossier `HelloGit` avec les fichiers, tout l'historique et `origin` déjà configuré. `log.txt` et `Build` n'y sont pas.
 
-**Q25-26.** `git pull` récupère le commit distant et met à jour `index.html`, qui contient alors la ligne ajoutée à distance. La modification en ligne a été simulée depuis un autre clone.
+**Q25-26.** `git pull` récupère le commit distant et met à jour `index.html`, qui contient alors la ligne ajoutée à distance. La modification a été faite directement sur GitHub par son API, et non avec le bouton *Edit* du site.
 
 ```
-Updating 02c8f15..5ee6c9f
+Updating d7b8fee..2bac407
 Fast-forward
  index.html | 1 +
 ```
@@ -255,13 +253,13 @@ Fast-forward
 **Q32.** Les deux options donnent un graphe compact :
 
 ```
-* 5ee6c9f Update index.html
-* 02c8f15 Rename README to markdown
-* 25ce334 Update README.txt
-* 94c85aa from branch
-* ef5d00d changed
-* ad8b389 Readme file was changed
-* 3d6d261 Initial commit
+* 2bac407 Update index.html
+* d7b8fee Rename README to markdown
+* a92764c Update README.txt
+* 56d3d1b from branch
+* 37d69ef changed
+* 2576118 Readme file was changed
+* f52bb5b Initial commit
 ```
 
 **Q33.** `git log -1` affiche seulement le dernier commit. `-n` limite l'affichage à n commits.
