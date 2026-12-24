@@ -3,7 +3,7 @@
 **Membres :** {{noms et rôles}}
 
 ## Adresses
-- Tableau Trello : {{adresse}}
+- Tableau Trello : https://trello.com/b/I4yqI85p/roombook-sprint-1
 - Espace Confluence : {{adresse}}
 
 L'enseignante a été invitée sur les deux outils le {{date}}.

@@ -20,11 +20,11 @@ RoomBook est une application web de réservation de salles pour l'école. Elle p
 
 > **Liens utiles**
 > Dépôt Git : {{adresse du dépôt}}
-> Tableau Trello : {{adresse du tableau}}
+> Tableau Trello : https://trello.com/b/I4yqI85p/roombook-sprint-1
 
 ## Tableau du sprint
 
-{{coller ici l'adresse du tableau Trello}}
+https://trello.com/b/I4yqI85p/roombook-sprint-1
 
 ## Nos règles de fonctionnement
 - Chaque carte Trello de type user story pointe vers sa page de spécification.
