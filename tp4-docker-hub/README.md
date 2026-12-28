@@ -2,14 +2,14 @@
 
 Module DevOps, Pr. Imane Chlioui
 
-**Environnement des sorties :** PC Windows, Docker Desktop 4.97.0 (moteur 29.9.2, WSL 2), le 24 décembre 2026. La répétition sur registre local et l'exercice 19 (partie 6) viennent d'une machine Linux de test. Les sorties complètes sont dans [`sorties/`](sorties/).
+**Environnement des sorties :** PC Windows, Docker Desktop 4.97.0 (moteur 29.9.2, WSL 2), le 24 décembre 2026. La répétition sur registre local et les sorties texte de l'exercice 19 (partie 6) viennent d'une machine Linux de test. Sur les captures du PC, la barre de favoris est masquée. Les sorties complètes sont dans [`sorties/`](sorties/).
 
 | Exercices | État |
 |---|---|
 | 1 à 11, 20 | exécutés |
 | 16 (compte et jeton) | compte `abdessamademsi` ; connexion avec la session de Docker Desktop ; jeton `tp-devops` non créé |
 | 17 (commit, tag, push) | fait, image publique |
-| 19 (image d'un camarade) | fait avec l'image de `achraal`, sur une machine Linux de test |
+| 19 (image d'un camarade) | fait avec l'image de `achraal`, sur le PC et sur une machine Linux de test |
 | 12 à 15, 18 | absents de l'énoncé |
 
 ## Partie 1 : premiers pas
@@ -60,6 +60,8 @@ $ curl -s http://localhost:8080
 <h1>Bonjour depuis mon conteneur</h1>
 ```
 
+![Page modifiée sur le port 8080](captures/page-web-8080.png)
+
 `exec` agit dans le conteneur existant, alors que `run` en crée un nouveau.
 
 **Ex. 9.** L'énoncé utilise `web2` sans le créer. Il a donc été lancé avec `docker run -d --name web2 -p 8081:80 nginx:alpine`. [Sortie](sorties/ex09.txt)
@@ -104,16 +106,13 @@ Vérification depuis une autre machine, sans connexion à Docker Hub : [Sortie](
 
 ![Page de l'image sur Docker Hub](captures/docker-hub.jpg)
 
-Page de cette image, lancée sur la machine de test (port 8084) :
-
-![Page personnalisée](captures/page-nginx-perso-8084.png)
-
 `docker commit` enregistre donc tout l'état du conteneur, y compris des réglages propres à la machine.
 
 **Ex. 19, image du camarade :** [achraal/nginx-perso:1.0](https://hub.docker.com/r/achraal/nginx-perso), lancée sur le port 8083. [Sortie](sorties/ex19.txt)
 
+- Sur le PC, `docker run -d --name voisin-web -p 8083:80 achraal/nginx-perso:1.0` suffit : la page s'affiche (capture ci-dessous).
 - L'image est téléchargée automatiquement par `docker run`.
-- Lancée telle quelle sur la machine de test sans IPv6, elle s'arrête avec la même erreur que la mienne : elle a aussi été créée avec `docker commit`.
+- Sur la machine de test sans IPv6, lancée telle quelle, elle s'arrête avec la même erreur que la mienne : elle a aussi été créée avec `docker commit`.
 - Une fois la ligne IPv6 retirée, elle répond `200 OK` et affiche la même page, puisque le TP fait écrire le même texte à tout le monde. `Last-Modified: Fri, 13 Nov 2026` montre qu'il s'agit bien de son image.
 
 ![Page du camarade sur le port 8083](captures/page-camarade-8083.png)
