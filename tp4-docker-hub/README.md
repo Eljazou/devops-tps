@@ -7,7 +7,7 @@ Module DevOps, Pr. Imane Chlioui
 | Exercices | État |
 |---|---|
 | 1 à 11, 20 | exécutés |
-| 16 (compte et jeton) | compte `abdessamademsi` ; connexion avec la session de Docker Desktop ; jeton `tp-devops` non créé |
+| 16 (compte et jeton) | compte `abdessamademsi` ; jeton `tp-devops` créé |
 | 17 (commit, tag, push) | fait, image publique |
 | 19 (image d'un camarade) | fait avec l'image de `achraal`, sur le PC et sur une machine Linux de test |
 | 12 à 15, 18 | absents de l'énoncé |
@@ -94,7 +94,7 @@ $ curl -s http://localhost:8080
 
 `docker commit` convient à une démonstration, mais ne garde pas la trace des modifications. Un Dockerfile est reproductible (TP 5).
 
-**Ex. 16.** Le push a utilisé la session déjà ouverte dans Docker Desktop, sans `docker login`. L'énoncé signale cette possibilité. Le jeton `tp-devops` n'a donc pas été créé. Il servirait à limiter les droits et pourrait être révoqué sans changer le mot de passe.
+**Ex. 16.** Le push a utilisé la session déjà ouverte dans Docker Desktop, sans `docker login`. L'énoncé signale cette possibilité. Le jeton `tp-devops` a été créé ensuite, le 28 décembre. Il permet de limiter les droits et peut être révoqué sans changer le mot de passe. Il n'est enregistré dans aucun fichier du dépôt.
 
 **Image publiée :** [abdessamademsi/nginx-perso:1.0](https://hub.docker.com/r/abdessamademsi/nginx-perso) (publique). [Sortie du push](sorties/ex17-push.txt)
 
