@@ -1,7 +1,7 @@
 # Tableau Trello
 
 ## Espace de travail et tableau
-- Espace : `RoomBook – Équipe` (ajouter le numéro), type Ingénierie / Informatique
+- Espace : `RoomBook – Équipe`, type Ingénierie / Informatique
 - Description : `Projet fil rouge du module DevOps`
 - Tableau : `RoomBook – Sprint 1`, visibilité **Espace de travail** (pas Public)
 

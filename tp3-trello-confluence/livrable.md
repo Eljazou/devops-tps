@@ -1,6 +1,6 @@
 # TP Trello et Confluence : RoomBook
 
-**Équipe :** numéro à compléter
+**Équipe :** sans numéro attribué
 
 **Membres :** Abdessamad El jazouly (Scrum Master, développeur), Mohamed Yawina (Product Owner, développeur, rédacteur du premier sprint)
 
@@ -9,7 +9,7 @@
 - Tableau Trello : <https://trello.com/b/I4yqI85p/roombook-sprint-1>
 - Espace Confluence : <https://eljazouly.atlassian.net/wiki/spaces/ROOM/overview>
 
-Invitation de l'enseignante sur les deux outils : à compléter
+Aucune invitation n'a été envoyée. Le tableau et l'espace restent privés ; l'accès peut être donné sur demande.
 
 ## Captures d'écran
 
