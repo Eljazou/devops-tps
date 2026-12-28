@@ -2,14 +2,14 @@
 
 Module DevOps, Pr. Imane Chlioui
 
-**Environnement des sorties :** PC Windows, Docker Desktop 4.97.0 (moteur 29.9.2, WSL 2), le 24 décembre 2026. La répétition sur registre local et la vérification du téléchargement (partie 6) viennent d'une machine Linux de test. Les sorties complètes sont dans [`sorties/`](sorties/).
+**Environnement des sorties :** PC Windows, Docker Desktop 4.97.0 (moteur 29.9.2, WSL 2), le 24 décembre 2026. La répétition sur registre local et l'exercice 19 (partie 6) viennent d'une machine Linux de test. Les sorties complètes sont dans [`sorties/`](sorties/).
 
 | Exercices | État |
 |---|---|
 | 1 à 11, 20 | exécutés |
 | 16 (compte et jeton) | compte `abdessamademsi` ; création du jeton `tp-devops` à confirmer |
 | 17 (commit, tag, push) | fait, image publique |
-| 19 (image d'un camarade) | à faire en binôme ; téléchargement de ma propre image vérifié |
+| 19 (image d'un camarade) | fait avec l'image de `achraal`, sur une machine Linux de test |
 | 12 à 15, 18 | absents de l'énoncé |
 
 ## Partie 1 : premiers pas
@@ -102,7 +102,15 @@ Vérification depuis une autre machine, sans connexion à Docker Hub : [Sortie](
 
 `docker commit` enregistre donc tout l'état du conteneur, y compris des réglages propres à la machine.
 
-**Image du camarade (ex. 19) :** _à compléter_
+**Ex. 19, image du camarade :** [achraal/nginx-perso:1.0](https://hub.docker.com/r/achraal/nginx-perso), lancée sur le port 8083. [Sortie](sorties/ex19.txt)
+
+- L'image est téléchargée automatiquement par `docker run`.
+- Lancée telle quelle sur la machine de test sans IPv6, elle s'arrête avec la même erreur que la mienne : elle a aussi été créée avec `docker commit`.
+- Une fois la ligne IPv6 retirée, elle répond `200 OK` et affiche la même page, puisque le TP fait écrire le même texte à tout le monde. `Last-Modified: Fri, 13 Nov 2026` montre qu'il s'agit bien de son image.
+
+![Page du camarade sur le port 8083](captures/page-camarade-8083.png)
+
+Les lignes `monapp` de l'énoncé dépendent d'un exercice absent et n'ont pas été faites.
 
 ## Partie 7 : nettoyage
 

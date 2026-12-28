@@ -1,0 +1,40 @@
+$ docker run -d --name voisin-web -p 8083:80 achraal/nginx-perso:1.0
+Unable to find image 'achraal/nginx-perso:1.0' locally
+1.0: Pulling from achraal/nginx-perso
+Digest: sha256:b966c57004ea10a26f236f1b2a48b0e6d6a6ab5c7ce74a5069d5994739e9535a
+Status: Downloaded newer image for achraal/nginx-perso:1.0
+f95180955f4fd7295ab4b97ac2b313d23d3dd46358f05bf6e9da824a1982c38e
+
+$ docker ps -a --filter name=voisin-web
+CONTAINER ID   IMAGE                     COMMAND                  CREATED         STATUS                     PORTS     NAMES
+f95180955f4f   achraal/nginx-perso:1.0   "/docker-entrypoint.…"   3 seconds ago   Exited (1) 2 seconds ago             voisin-web
+
+$ curl -si http://localhost:8083
+
+$ docker logs --tail 5 voisin-web
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+/docker-entrypoint.sh: Configuration complete; ready for start up
+2026/12/28 09:12:25 [emerg] 1#1: socket() [::]:80 failed (97: Address family not supported by protocol)
+nginx: [emerg] socket() [::]:80 failed (97: Address family not supported by protocol)
+
+$ docker run -d --name voisin-web -p 8083:80 achraal/nginx-perso:1.0 sh -c "sed -i '/\[::\]/d' /etc/nginx/conf.d/default.conf && exec nginx -g 'daemon off;'"
+ce48b0a3f316c81fb9ec4703db235b83f7e90a9cfe07e524f98416baf9ab6063
+
+$ docker ps --filter name=voisin-web
+CONTAINER ID   IMAGE                     COMMAND                  CREATED         STATUS         PORTS                  NAMES
+ce48b0a3f316   achraal/nginx-perso:1.0   "/docker-entrypoint.…"   3 seconds ago   Up 3 seconds   0.0.0.0:8083->80/tcp   voisin-web
+
+$ curl -si http://localhost:8083
+HTTP/1.1 200 OK
+Server: nginx/1.31.8
+Date: Mon, 28 Dec 2026 09:12:43 GMT
+Content-Type: text/html
+Content-Length: 38
+Last-Modified: Fri, 13 Nov 2026 10:02:05 GMT
+Connection: keep-alive
+ETag: "6af6e01d-26"
+Accept-Ranges: bytes
+
+<h1>Bonjour depuis mon conteneur</h1>
+
