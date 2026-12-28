@@ -75,3 +75,28 @@ Le compteur passe de 1 à 2 entre deux appels. L'image `compteur-api:1.0` fait 2
 - `docker network ls` montre `ex6_frontend` et `ex6_backend`.
 - L'énoncé abrège les healthchecks de cette version avec la mention « inchangé » : `timeout`
   et `retries` de l'exercice 7 sont donc conservés.
+
+## Exercice 10 : recette du projet RoomBook
+
+Code : <https://github.com/Eljazou/roombook>.
+Image : `abdessamademsi/roombook-api:1.0` sur Docker Hub.
+
+Tests faits le 24 décembre 2026 sur le PC Windows (Docker Desktop) :
+
+| Test | Résultat obtenu |
+|---|---|
+| Démarrage | proxy, api, db et cache sont `healthy` |
+| Fonctionnement | trois salles, compteur de visites à 1 puis 2 |
+| Isolation | `ping db` depuis le proxy : `bad address 'db'` |
+| Ports | `localhost:5000` : connexion refusée |
+| Persistance | après `down` puis `up -d` : trois salles conservées, compteur à 3 |
+| Mise à l'échelle | 60 appels répartis 16 / 24 / 20 sur trois conteneurs, compteur partagé |
+| Profil | Adminer accessible, connexion à `db` réussie |
+
+Adminer a été testé sur le port 18080, car un autre conteneur occupait 8080.
+
+**Partage.** Le 28 décembre 2026, sur une machine Linux autre que le PC de développement :
+clone du dépôt, création du `.env`, puis `docker compose up -d`. L'image a été téléchargée
+depuis Docker Hub, les quatre services sont `healthy` et `/salles` renvoie les trois salles.
+Le dépôt était encore privé et le clone a été fait avec un accès autorisé.
+Le test sur la machine du binôme n'a pas été fait.
