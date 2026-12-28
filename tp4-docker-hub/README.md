@@ -7,7 +7,7 @@ Module DevOps, Pr. Imane Chlioui
 | Exercices | État |
 |---|---|
 | 1 à 11, 20 | exécutés |
-| 16 (compte et jeton) | compte `abdessamademsi` ; création du jeton `tp-devops` à confirmer |
+| 16 (compte et jeton) | compte `abdessamademsi` ; connexion avec la session de Docker Desktop ; jeton `tp-devops` non créé |
 | 17 (commit, tag, push) | fait, image publique |
 | 19 (image d'un camarade) | fait avec l'image de `achraal`, sur une machine Linux de test |
 | 12 à 15, 18 | absents de l'énoncé |
@@ -92,6 +92,8 @@ $ curl -s http://localhost:8080
 
 `docker commit` convient à une démonstration, mais ne garde pas la trace des modifications. Un Dockerfile est reproductible (TP 5).
 
+**Ex. 16.** Le push a utilisé la session déjà ouverte dans Docker Desktop, sans `docker login`. L'énoncé signale cette possibilité. Le jeton `tp-devops` n'a donc pas été créé. Il servirait à limiter les droits et pourrait être révoqué sans changer le mot de passe.
+
 **Image publiée :** [abdessamademsi/nginx-perso:1.0](https://hub.docker.com/r/abdessamademsi/nginx-perso) (publique). [Sortie du push](sorties/ex17-push.txt)
 
 Vérification depuis une autre machine, sans connexion à Docker Hub : [Sortie](sorties/ex19-verification-pull.txt)
@@ -99,6 +101,12 @@ Vérification depuis une autre machine, sans connexion à Docker Hub : [Sortie](
 - L'image se télécharge, avec le même digest que celui du push.
 - Cette machine n'a pas d'IPv6, et nginx s'y arrête : `socket() [::]:80 failed (97: Address family not supported by protocol)`. Au premier démarrage sur le PC, le script d'entrée de l'image nginx avait ajouté l'écoute IPv6 à la configuration, et `docker commit` a figé cette modification.
 - Une fois la ligne IPv6 retirée au lancement, la page « Bonjour depuis mon conteneur » s'affiche.
+
+![Page de l'image sur Docker Hub](captures/docker-hub.jpg)
+
+Page de cette image, lancée sur la machine de test (port 8084) :
+
+![Page personnalisée](captures/page-nginx-perso-8084.png)
 
 `docker commit` enregistre donc tout l'état du conteneur, y compris des réglages propres à la machine.
 
@@ -114,4 +122,4 @@ Les lignes `monapp` de l'énoncé dépendent d'un exercice absent et n'ont pas �
 
 ## Partie 7 : nettoyage
 
-**Ex. 20.** Conteneurs `tp4-hello`, `web2`, `essai` et volume `donnees` supprimés. Le conteneur `web` est gardé jusqu'aux captures. `web-dev`, `serveur` et le réseau `labo` viennent d'exercices absents, donc rien à supprimer pour eux. [Sortie](sorties/ex20.txt)
+**Ex. 20.** Conteneurs `tp4-hello`, `web2`, `essai` et volume `donnees` supprimés. Le conteneur `web` a été conservé. `web-dev`, `serveur` et le réseau `labo` viennent d'exercices absents, donc rien à supprimer pour eux. [Sortie](sorties/ex20.txt)
