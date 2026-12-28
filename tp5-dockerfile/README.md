@@ -1,6 +1,6 @@
 # TP 5 : Écrire de bons Dockerfiles
 
-Mesures relevées le 24 décembre 2026 sous Linux avec Docker 29.10.2. Les temps et les tailles varient selon la machine et la version des images.
+Mesures relevées le 24 décembre 2026 sous Linux avec Docker 29.10.2, sauf les images Debian de l'exercice 6 (voir plus bas). Les temps et les tailles varient selon la machine et la version des images.
 
 | Dossier | Sujet |
 |---|---|
@@ -194,14 +194,16 @@ docker history curl:gros
 
 | Image | Base | Espace disque | Couches ajoutées |
 |---|---|---|---|
-| `curl:gros` | `debian:bookworm-slim` | à relever | à relever |
-| `curl:leger` | `debian:bookworm-slim` | à relever | à relever |
+| `curl:gros` | `debian:bookworm-slim` | 171 Mo | `update` 19,9 Mo, `install` 16 Mo, `rm` 20,5 ko |
+| `curl:leger` | `debian:bookworm-slim` | 130 Mo | une seule couche de 11,8 Mo |
 | variante `gros` | `ubuntu:24.04` | 229 Mo | `update` 57,2 Mo, `install` 10,7 Mo, `rm` 20,5 ko |
 | variante `leger` | `ubuntu:24.04` | 127 Mo | une seule couche de 6,46 Mo |
 
-Les constructions sur Debian ont échoué : le pare-feu du réseau bloque les requêtes d'`apt` (erreur 403). La base `debian:bookworm-slim` occupe 116 Mo sur disque. Les mêmes instructions ont été exécutées sur `ubuntu:24.04` pour observer l'effet ; les deux lignes Debian restent à compléter.
+La version `leger` économise 41 Mo, soit 24 %. La base `debian:bookworm-slim` occupe à elle seule 116 Mo.
 
-Dans la version `gros`, `rm -rf` ne récupère rien : les listes d'apt restent dans la couche créée par `apt-get update`, et la suppression ne fait qu'ajouter une couche qui les masque. Pour réduire l'image, il faut nettoyer dans le même `RUN`. `--no-install-recommends` évite en plus les paquets facultatifs (10,7 Mo contre 6,46 Mo ici, listes exclues).
+Les deux images Debian ont été construites et mesurées le 28 décembre 2026 sur une machine GitHub Actions (Docker 29.4.2, stockage containerd), car le pare-feu du réseau local bloquait `apt` (erreur 403). Les variantes `ubuntu:24.04` avaient été mesurées avant, avec les mêmes instructions, et montrent le même effet.
+
+Dans la version `gros`, `rm -rf` ne récupère rien : les listes d'apt restent dans la couche créée par `apt-get update`, et la suppression ne fait qu'ajouter une couche qui les masque. Pour réduire l'image, il faut nettoyer dans le même `RUN`. `--no-install-recommends` évite en plus les paquets facultatifs (sur Debian, 16 Mo pour l'installation seule contre 11,8 Mo).
 
 ## Nettoyage
 
