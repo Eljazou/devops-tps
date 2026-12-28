@@ -1,5 +1,5 @@
 # Carte de bug (partie 4)
-Titre : `Double réservation possible sur le même créneau`. Étiquettes : Bug, Back. Position : en haut de **À faire (Sprint)**. Échéance : 48 heures. Membre : {{développeur}}. Pièce jointe : lien de la page de post-mortem.
+Titre : `Double réservation possible sur le même créneau`. Étiquettes : Bug, Back. Position : en haut de **À faire (Sprint)**. Échéance : 48 heures. Membre : ajouté par la règle 2. Pièce jointe : lien de la page de post-mortem.
 
 Checklist : la « Définition de terminé » habituelle, plus `Test automatisé de non-régression ajouté`.
 

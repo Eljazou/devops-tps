@@ -1,7 +1,5 @@
 # Schéma de la base de données
-Parent : Architecture. Schéma proposé pour le sprint 1, à valider par les développeurs.
 
-<!-- contenu -->
 La base PostgreSQL contient trois tables. Une réservation relie un utilisateur à une salle sur un créneau.
 
 | Table | Colonnes principales | Rôle |
@@ -11,6 +9,7 @@ La base PostgreSQL contient trois tables. Une réservation relie un utilisateur 
 | reservations | id, salle, utilisateur_id, creneau, annulee_le | Réservations actives et annulées |
 
 ## Règles portées par la base
+
 - Une adresse e-mail ne correspond qu'à un seul compte.
 - La capacité d'une salle est strictement positive.
 - Un créneau n'est jamais vide.
@@ -41,7 +40,4 @@ CREATE TABLE reservations (
 );
 ```
 
-La contrainte qui interdit les chevauchements a été ajoutée après le bug de double réservation : voir le post-mortem dans la section Réunions.
-<!-- fin -->
-
-La dernière phrase s'ajoute seulement une fois la partie 4 traitée.
+La contrainte qui interdit les chevauchements a été ajoutée après le bug de double réservation : voir [2026-12-28 · Post-mortem : double réservation](09-post-mortem.md).

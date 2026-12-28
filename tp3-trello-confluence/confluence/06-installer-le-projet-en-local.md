@@ -1,27 +1,19 @@
 # Installer le projet en local
-Parent : Guides techniques.
 
-Les commandes suivent le projet RoomBook du TP Docker Compose (port 8000, route `/sante`), pour que la page puisse vraiment être testée. L'exemple de l'énoncé utilise `http://localhost:8080/health` : garder l'un ou l'autre selon le dépôt de l'équipe.
-
-À insérer à la main :
-- `/sommaire` tout en haut ;
-- « Prérequis » dans un panneau `/info` ;
-- « Secrets » dans un panneau `/avertissement` ;
-- langage **Bash** sur chaque bloc de code ;
-- « Problèmes fréquents » dans un élément `/développer`.
-
-<!-- contenu -->
 Cette page permet de lancer RoomBook sur son poste en moins de 15 minutes.
 
+> [!NOTE]
 > **Prérequis**
-> Git 2.40 ou plus récent : `git --version`
-> Docker Desktop, ou Docker Engine avec Compose v2 : `docker compose version`
-> Les ports 8000 et 8080 libres
+>
+> - Git 2.40 ou plus récent : `git --version`
+> - Docker Desktop, ou Docker Engine avec Compose v2 : `docker compose version`
+> - Le port 8000 libre
+> - Un accès au dépôt GitHub
 
 ## 1. Cloner le dépôt
 
 ```bash
-git clone {{adresse du dépôt}}
+git clone https://github.com/Eljazou/roombook.git
 cd roombook
 ```
 
@@ -31,9 +23,11 @@ cd roombook
 cp .env.example .env
 ```
 
-Ouvrir ensuite `.env` et remplacer les valeurs factices par les siennes.
+Ouvrir ensuite `.env` et remplacer les valeurs d'exemple par les siennes.
 
+> [!CAUTION]
 > **Secrets**
+>
 > Ne jamais committer le fichier `.env`, un mot de passe, un jeton ou une clé privée. Seul `.env.example`, avec des valeurs factices, est versionné. Un secret poussé par erreur doit être changé tout de suite : le supprimer dans un nouveau commit ne l'efface pas de l'historique.
 
 ## 3. Lancer l'application et sa base de données
@@ -43,7 +37,7 @@ docker compose up -d --build
 docker compose ps
 ```
 
-Attendre que les services soient affichés `healthy`.
+Attendre que les services `proxy`, `api`, `db` et `cache` soient affichés `healthy`.
 
 ## 4. Vérifier que tout fonctionne
 
@@ -64,6 +58,9 @@ Les données sont conservées. L'option `-v` les supprime.
 
 ## Problèmes fréquents
 
+<details>
+<summary>Voir les erreurs courantes</summary>
+
 | Message | Cause | Solution |
 |---|---|---|
 | `port is already allocated` | Un autre programme utilise le port | Arrêter ce programme ou changer le port publié |
@@ -72,5 +69,6 @@ Les données sont conservées. L'option `-v` les supprime.
 | `Cannot connect to the Docker daemon` | Docker n'est pas démarré | Lancer Docker Desktop |
 | Code modifié sans effet | Image non reconstruite | `docker compose up -d --build` |
 
-Procédure testée par {{@nom}} le {{date}}, sans aide de l'auteur.
-<!-- fin -->
+</details>
+
+Test de la procédure par un coéquipier : `À faire`

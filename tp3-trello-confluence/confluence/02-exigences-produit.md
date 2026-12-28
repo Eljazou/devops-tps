@@ -1,14 +1,12 @@
 # Exigences produit
-Parent : Spécifications. Modèle : **Exigences produit**.
 
-À insérer à la main : `/statut` en haut de page, BROUILLON puis EN REVUE quand la page est prête.
+`EN REVUE`
 
-<!-- contenu -->
 | Rubrique | Valeur |
 |---|---|
-| Propriétaire du document | {{@Product Owner}} |
+| Propriétaire du document | Abdessamad El jazouly |
 | Version cible | Sprint 1 |
-| Dernière revue | {{date}} |
+| Dernière revue | 28/12/2026 |
 
 ## Contexte
 Les étudiants et les enseignants n'ont pas de moyen simple de savoir quelle salle est libre, et deux groupes peuvent se retrouver au même endroit. RoomBook permet de rechercher une salle sur un créneau, de la réserver et d'annuler sa réservation. L'objectif principal est qu'une salle ne soit jamais réservée deux fois sur le même créneau.
@@ -26,10 +24,11 @@ Les étudiants et les enseignants n'ont pas de moyen simple de savoir quelle sal
 | Rédiger le README | En tant que nouveau développeur, je veux un README clair afin d'installer le projet en moins de 15 minutes. | Doc | Must have |
 
 ## Hors périmètre du sprint 1
+
 - Validation des réservations par un administrateur
 - Réservations récurrentes
 - Application mobile native
 
 ## Question ouverte
+
 - Qui peut réserver l'amphithéâtre : tout le monde ou seulement les enseignants ?
-<!-- fin -->

@@ -1,7 +1,7 @@
 # Tableau Trello
 
 ## Espace de travail et tableau
-- Espace : `RoomBook – Équipe {{N}}`, type Ingénierie / Informatique
+- Espace : `RoomBook – Équipe` (ajouter le numéro), type Ingénierie / Informatique
 - Description : `Projet fil rouge du module DevOps`
 - Tableau : `RoomBook – Sprint 1`, visibilité **Espace de travail** (pas Public)
 
@@ -30,7 +30,7 @@
 Test de la règle 1 : déplacer une carte dont la checklist est à 2/3 vers Terminé. Elle doit passer à 3/3 avec une échéance verte.
 
 ## Proposition de sprint
-À discuter en réunion : c'est l'équipe qui décide.
+Choix du Scrum Master, à valider avec l’équipe.
 
 | Priorité | Carte | Liste proposée | Raison |
 |---|---|---|---|
@@ -46,10 +46,10 @@ Test de la règle 1 : déplacer une carte dont la checklist est à 2/3 vers Term
 ## Simulation de l'avancement
 Commentaires possibles, à adapter à ce qui se passe réellement :
 - vers En cours : `Je commence, branche feature/connexion créée.`
-- vers En revue : `PR #{{numéro}} ouverte, prête à être relue.`
+- vers En revue : `Pull request ouverte, prête à être relue.`
 - vers Terminé, par le relecteur : `Critères d'acceptation vérifiés, checklist validée.`
 
 Essayer ensuite le filtre (touche F) sur un membre puis sur l'étiquette Back, et ouvrir Menu → Activité.
 
 ## Power-Ups à ajouter
-Calendrier, GitHub, Confluence.
+Calendrier : ajouté. GitHub et Confluence demandent une autorisation de compte et ne sont pas activés.

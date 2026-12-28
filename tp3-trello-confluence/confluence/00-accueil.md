@@ -1,32 +1,29 @@
-# Page d'accueil de l'espace RoomBook
+# Accueil RoomBook
 
-À insérer à la main :
-- le bloc cité « Liens utiles » dans un panneau `/info` ;
-- l'adresse du tableau Trello, en affichage **intégré** ;
-- `/enfants` sous « Sections ».
-
-<!-- contenu -->
 RoomBook est une application web de réservation de salles pour l'école. Elle permet de créer un compte, de se connecter, de trouver une salle libre sur un créneau, de la réserver et d'annuler sa réservation. Cet espace rassemble ce que l'équipe a besoin de savoir pour la construire.
 
 ## L'équipe
 
 | Rôle | Personne | Responsabilité |
 |---|---|---|
-| Product Owner | {{@nom}} | Rédige les user stories, fixe les priorités |
-| Scrum Master | {{@nom}} | Gère Trello et Confluence, anime la planification |
-| Développeur | {{@nom}} | Réalise les cartes, rédige les guides techniques |
-| Développeur | {{@nom}} | Réalise les cartes, rédige les guides techniques |
-| Rédacteur (tournant) | {{@nom}} | Rédige les comptes rendus |
+| Product Owner | `À compléter` | Rédige les user stories, fixe les priorités |
+| Scrum Master | Abdessamad El jazouly | Gère Trello et Confluence, anime la planification |
+| Développeur | `À compléter` | Réalise les cartes, rédige les guides techniques |
+| Développeur | `À compléter` | Réalise les cartes, rédige les guides techniques |
+| Rédacteur (tournant) | `À compléter` | Rédige les comptes rendus |
 
+> [!NOTE]
 > **Liens utiles**
-> Dépôt Git : {{adresse du dépôt}}
-> Tableau Trello : https://trello.com/b/I4yqI85p/roombook-sprint-1
+>
+> - Dépôt Git : [github.com/Eljazou/roombook](https://github.com/Eljazou/roombook)
+> - Tableau Trello : [RoomBook – Sprint 1](https://trello.com/b/I4yqI85p/roombook-sprint-1)
 
 ## Tableau du sprint
 
-https://trello.com/b/I4yqI85p/roombook-sprint-1
+[Tableau RoomBook – Sprint 1](https://trello.com/b/I4yqI85p/roombook-sprint-1)
 
 ## Nos règles de fonctionnement
+
 - Chaque carte Trello de type user story pointe vers sa page de spécification.
 - Une carte ne passe dans « Terminé » que si la documentation concernée est à jour.
 - Chaque réunion donne lieu à un compte rendu daté, avec des tâches assignées.
@@ -35,4 +32,9 @@ https://trello.com/b/I4yqI85p/roombook-sprint-1
 - Une carte bloquée plus d'une journée est signalée en commentaire.
 
 ## Sections
-<!-- fin -->
+
+- Spécifications
+- Architecture
+- Réunions
+- Décisions
+- Guides techniques

@@ -7,7 +7,7 @@ Sur chaque carte du sprint :
 - échéance à la fin du sprint, dans une semaine ;
 - un membre, assigné seulement pendant la planification.
 
-Commentaire à écrire sur « Se connecter » : `@{{prénom}} peux-tu valider les critères d'acceptation ?`
+Commentaire à écrire sur « Se connecter » : `@prénom peux-tu valider les critères d'acceptation ?`
 
 ## Créer un compte utilisateur
 Étiquettes : Front, Back
