@@ -1,0 +1,33 @@
+name: Mesure TP5
+on:
+  push:
+    branches: [mesure-tp5]
+permissions:
+  contents: read
+jobs:
+  mesure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Utiliser le stockage containerd, comme Docker Desktop
+        run: |
+          echo '{"features":{"containerd-snapshotter":true}}' | sudo tee /etc/docker/daemon.json
+          sudo systemctl restart docker
+      - name: Construire et mesurer
+        working-directory: tp5-dockerfile/ex6
+        run: |
+          docker pull -q debian:bookworm-slim
+          docker build --no-cache -t curl:gros -f Dockerfile.gros .
+          docker build --no-cache -t curl:leger -f Dockerfile.leger .
+          {
+            docker version --format '{{.Client.Version}} / {{.Server.Version}}'
+            docker info --format '{{.Driver}} {{.DriverStatus}}'
+            docker images curl; docker images debian
+            for t in gros leger; do
+              echo "== $t"
+              docker history --format '{{.Size}} | {{.CreatedBy}}' curl:$t
+              docker run --rm curl:$t curl --version | head -1
+            done
+          } | tee out.txt
+          echo "::notice title=resultats::$(sed 's/%/%25/g' out.txt | awk '{printf "%s%%0A",$0}')"
