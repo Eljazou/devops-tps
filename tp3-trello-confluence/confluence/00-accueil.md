@@ -6,11 +6,11 @@ RoomBook est une application web de réservation de salles pour l'école. Elle p
 
 | Rôle | Personne | Responsabilité |
 |---|---|---|
-| Product Owner | `À compléter` | Rédige les user stories, fixe les priorités |
+| Product Owner | Mohamed Yawina | Rédige les user stories, fixe les priorités |
 | Scrum Master | Abdessamad El jazouly | Gère Trello et Confluence, anime la planification |
-| Développeur | `À compléter` | Réalise les cartes, rédige les guides techniques |
-| Développeur | `À compléter` | Réalise les cartes, rédige les guides techniques |
-| Rédacteur (tournant) | `À compléter` | Rédige les comptes rendus |
+| Développeur | Abdessamad El jazouly | Réalise les cartes, rédige les guides techniques |
+| Développeur | Mohamed Yawina | Réalise les cartes, rédige les guides techniques |
+| Rédacteur (tournant) | Mohamed Yawina, puis Abdessamad El jazouly | Rédige les comptes rendus |
 
 > [!NOTE]
 > **Liens utiles**

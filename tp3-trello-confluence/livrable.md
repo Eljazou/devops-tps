@@ -2,7 +2,7 @@
 
 **Équipe :** numéro à compléter
 
-**Membres :** Abdessamad El jazouly (Scrum Master), Product Owner à compléter, développeurs à compléter, rédacteur à compléter
+**Membres :** Abdessamad El jazouly (Scrum Master, développeur), Mohamed Yawina (Product Owner, développeur, rédacteur du premier sprint)
 
 ## Adresses
 

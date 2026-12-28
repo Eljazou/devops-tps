@@ -23,9 +23,9 @@ Il faut `psql` et une base PostgreSQL 16 de test, dont l'adresse est donnée par
 
 ## À compléter par l'équipe
 
-- [ ] Numéro d'équipe, noms et rôles : [document à remettre](livrable.md), page d'accueil Confluence, nom de l'espace de travail Trello
-- [ ] Inviter les coéquipiers et l'enseignante sur Trello et Confluence
+- [ ] Numéro d'équipe : [document à remettre](livrable.md), nom de l'espace de travail Trello
+- [ ] Inviter Mohamed Yawina et l'enseignante sur Trello et Confluence
 - [ ] Répartir les cartes du sprint
-- [ ] Mentionner un coéquipier en commentaire sur la carte « Se connecter »
+- [ ] Mentionner Mohamed Yawina en commentaire sur la carte « Se connecter »
 - [ ] Modifier une page à deux, commenter et résoudre : [étapes](confluence/08-collaboration.md)
-- [ ] Faire tester le guide d'installation par un coéquipier
+- [ ] Faire tester le guide d'installation par Mohamed Yawina

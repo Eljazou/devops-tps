@@ -2,7 +2,7 @@
 
 **Carte Trello :** [Double réservation possible sur le même créneau](https://trello.com/c/MB9zHfnt)
 
-**Participants :** Abdessamad El jazouly `À compléter`
+**Participants :** Abdessamad El jazouly
 
 > [!WARNING]
 > Incident fictif, donné par l'exercice de synthèse du TP. Le problème et la correction ont été vérifiés sur une base PostgreSQL 16 de test.
@@ -49,7 +49,7 @@ Les doublons existants doivent être traités avant l'ajout de la contrainte, si
 
 Test ajouté au niveau de la base : [double-reservation.sh](../tests/double-reservation.sh). Il couvre les deux premiers points.
 
-- [x] Ajouter un test automatisé avec deux réservations simultanées (responsable à désigner), avant le 31/12/2026
-- [x] Ajouter un test avec un chevauchement partiel (responsable à désigner), avant le 31/12/2026
-- [ ] Traiter les erreurs 409 et d'interblocage dans l'API (responsable à désigner), avant le 31/12/2026
+- [x] Ajouter un test automatisé avec deux réservations simultanées (responsable : Abdessamad El jazouly), avant le 31/12/2026
+- [x] Ajouter un test avec un chevauchement partiel (responsable : Abdessamad El jazouly), avant le 31/12/2026
+- [ ] Traiter les erreurs 409 et d'interblocage dans l'API (responsable : Abdessamad El jazouly), avant le 31/12/2026
 - [ ] Abdessamad El jazouly ajouter la vérification des règles métier à la relecture des pull requests, avant le 31/12/2026

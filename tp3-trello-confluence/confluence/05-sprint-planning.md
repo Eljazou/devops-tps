@@ -1,11 +1,11 @@
 # 2026-12-28 · Sprint planning
 
 > [!WARNING]
-> Planification préparée par le Scrum Master. Elle reste à valider avec toute l'équipe.
+> Planification préparée par le Scrum Master. Elle reste à valider avec Mohamed Yawina.
 
 **Date :** 28/12/2026
 
-**Participants :** Abdessamad El jazouly `À compléter`
+**Participants :** Abdessamad El jazouly
 
 ## Ordre du jour
 
@@ -42,5 +42,5 @@ Un utilisateur inscrit peut se connecter et réserver une salle.
 ## Tâches
 
 - [ ] Abdessamad El jazouly protéger la branche main du dépôt RoomBook avant le 31/12/2026
-- [ ] Abdessamad El jazouly compléter les rôles de l'équipe sur la page d'accueil avant le 31/12/2026
-- [ ] Abdessamad El jazouly faire tester la page « Installer le projet en local » par un coéquipier avant le 31/12/2026
+- [x] Abdessamad El jazouly compléter les rôles de l'équipe sur la page d'accueil avant le 31/12/2026
+- [ ] Abdessamad El jazouly faire tester la page « Installer le projet en local » par Mohamed Yawina avant le 31/12/2026

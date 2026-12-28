@@ -5,7 +5,7 @@
 | Rubrique | Valeur |
 |---|---|
 | Date | 28/12/2026 |
-| Personnes impliquées | Abdessamad El jazouly `Équipe à compléter` |
+| Personnes impliquées | Abdessamad El jazouly (à valider par Mohamed Yawina) |
 
 ## Contexte
 RoomBook enregistre des utilisateurs, des salles et des réservations, fortement liés entre eux. Une salle ne doit jamais être réservée deux fois sur le même créneau, même si deux demandes arrivent en même temps. La base doit aussi être gratuite et facile à lancer avec Docker.
