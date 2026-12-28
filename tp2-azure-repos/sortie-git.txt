@@ -1,0 +1,184 @@
+
+=== 1. Cloner le dépôt ===
+$ git clone https://github.com/Eljazou/tp2-azure-repos moi
+Cloning into 'moi'...
+
+=== 2. Ajouter test.txt, committer, pousser ===
+$ git status --short
+?? test.txt
+$ git add test.txt
+$ git commit -m mon premier commit
+[main b61e8d2] mon premier commit
+ 1 file changed, 1 insertion(+)
+ create mode 100644 test.txt
+$ git push origin main
+To https://github.com/Eljazou/tp2-azure-repos
+   5b0f812..b61e8d2  main -> main
+
+=== 3. Créer develop et y ajouter develop.txt ===
+$ git switch -c develop
+Switched to a new branch 'develop'
+$ git add develop.txt
+$ git commit -m Mon second commit
+[develop 6e0a313] Mon second commit
+ 1 file changed, 1 insertion(+)
+ create mode 100644 develop.txt
+Le premier push sans -u échoue : le serveur ne connaît pas encore la branche (étape 14).
+$ git -c push.default=simple -c push.autoSetupRemote=false push
+fatal: The current branch develop has no upstream branch.
+To push the current branch and set the remote as upstream, use
+
+    git push --set-upstream origin develop
+
+To have this happen automatically for branches without a tracking
+upstream, see 'push.autoSetupRemote' in 'git help config'.
+
+$ git push -u origin develop
+remote: 
+remote: Create a pull request for 'develop' on GitHub by visiting:        
+remote:      https://github.com/Eljazou/tp2-azure-repos/pull/new/develop        
+remote: 
+To https://github.com/Eljazou/tp2-azure-repos
+ * [new branch]      develop -> develop
+branch 'develop' set up to track 'origin/develop'.
+
+=== 4. Créer features/login et la fusionner dans develop ===
+$ git switch -c features/login
+Switched to a new branch 'features/login'
+$ git add login.txt
+$ git commit -m Ajout de login
+[features/login d98afd9] Ajout de login
+ 1 file changed, 1 insertion(+)
+ create mode 100644 login.txt
+$ git push -u origin features/login
+remote: 
+remote: Create a pull request for 'features/login' on GitHub by visiting:        
+remote:      https://github.com/Eljazou/tp2-azure-repos/pull/new/features/login        
+remote: 
+To https://github.com/Eljazou/tp2-azure-repos
+ * [new branch]      features/login -> features/login
+branch 'features/login' set up to track 'origin/features/login'.
+$ git switch develop
+Switched to branch 'develop'
+Your branch is up to date with 'origin/develop'.
+$ git merge --no-ff -m Fusion de features/login dans develop features/login
+Merge made by the 'ort' strategy.
+ login.txt | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 login.txt
+$ git push
+To https://github.com/Eljazou/tp2-azure-repos
+   6e0a313..967c6ce  develop -> develop
+$ git log --oneline --graph --all
+*   967c6ce Fusion de features/login dans develop
+|\  
+| * d98afd9 Ajout de login
+|/  
+* 6e0a313 Mon second commit
+* b61e8d2 mon premier commit
+* 5b0f812 Added README.md, .gitignore (VisualStudio)
+
+=== 5. Projet console de départ sur develop ===
+$ git add MyConsole
+$ git commit -m Ajout du projet MyConsole
+[develop 50e2d0f] Ajout du projet MyConsole
+ 2 files changed, 19 insertions(+)
+ create mode 100644 MyConsole/MyConsole.csproj
+ create mode 100644 MyConsole/Program.cs
+$ git push
+To https://github.com/Eljazou/tp2-azure-repos
+   967c6ce..50e2d0f  develop -> develop
+
+=== 6. Créer et publier feature/addhelp ===
+$ git pull
+Already up to date.
+$ git switch -c feature/addhelp
+Switched to a new branch 'feature/addhelp'
+$ git push -u origin feature/addhelp
+remote: 
+remote: Create a pull request for 'feature/addhelp' on GitHub by visiting:        
+remote:      https://github.com/Eljazou/tp2-azure-repos/pull/new/feature/addhelp        
+remote: 
+To https://github.com/Eljazou/tp2-azure-repos
+ * [new branch]      feature/addhelp -> feature/addhelp
+branch 'feature/addhelp' set up to track 'origin/feature/addhelp'.
+$ git commit -am Add new Help documentation
+[feature/addhelp 5d34b79] Add new Help documentation
+ 1 file changed, 6 insertions(+)
+$ git commit -am Fix Correction of Help documentation
+[feature/addhelp 8973ec6] Fix Correction of Help documentation
+ 1 file changed, 2 deletions(-)
+$ git push
+To https://github.com/Eljazou/tp2-azure-repos
+   50e2d0f..8973ec6  feature/addhelp -> feature/addhelp
+
+=== 7. Un second clone joue le collègue et modifie develop ===
+$ git clone -q -b develop https://github.com/Eljazou/tp2-azure-repos collegue
+$ git commit -am Sample of Help documentation
+[develop 7e22ff7] Sample of Help documentation
+ 1 file changed, 1 insertion(+)
+$ git push
+To https://github.com/Eljazou/tp2-azure-repos
+   50e2d0f..7e22ff7  develop -> develop
+
+=== 8. Fusionner origin/develop : conflit attendu ===
+$ git fetch
+From https://github.com/Eljazou/tp2-azure-repos
+   50e2d0f..7e22ff7  develop    -> origin/develop
+$ git merge origin/develop
+Auto-merging MyConsole/Program.cs
+CONFLICT (content): Merge conflict in MyConsole/Program.cs
+Automatic merge failed; fix conflicts and then commit the result.
+$ git status --short
+UU MyConsole/Program.cs
+using System;
+
+namespace MyConsole
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.WriteLine("Hello World!");
+<<<<<<< HEAD
+            Console.WriteLine("usage: app_name [options] required_input");
+            Console.WriteLine("  options:");
+            Console.WriteLine("    -a, --argument    Does something");
+            Console.WriteLine("    -b required       Does something with required");
+=======
+            Console.WriteLine("usage: app_name [options]");
+>>>>>>> origin/develop
+            Console.ReadKey();
+        }
+    }
+}
+
+=== 9. Résoudre en gardant l'aide complète, puis recommitter ===
+$ git add MyConsole/Program.cs
+$ git commit -m Merge origin/develop dans feature/addhelp
+[feature/addhelp d777528] Merge origin/develop dans feature/addhelp
+$ git push
+To https://github.com/Eljazou/tp2-azure-repos
+   8973ec6..d777528  feature/addhelp -> feature/addhelp
+
+=== 10. Historique final ===
+$ git log --oneline --graph --all
+*   d777528 Merge origin/develop dans feature/addhelp
+|\  
+| * 7e22ff7 Sample of Help documentation
+* | 8973ec6 Fix Correction of Help documentation
+* | 5d34b79 Add new Help documentation
+|/  
+* 50e2d0f Ajout du projet MyConsole
+*   967c6ce Fusion de features/login dans develop
+|\  
+| * d98afd9 Ajout de login
+|/  
+* 6e0a313 Mon second commit
+* b61e8d2 mon premier commit
+* 5b0f812 Added README.md, .gitignore (VisualStudio)
+$ git diff --stat origin/develop...origin/feature/addhelp
+ MyConsole/Program.cs | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+Reste à faire dans Azure DevOps : la pull request feature/addhelp vers develop.
