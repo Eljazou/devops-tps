@@ -7,7 +7,7 @@ Module DevOps, Pr. Imane Chlioui
 - **Parties 1 et 2** : réalisées sous Windows avec Git 2.51.1, dans `Desktop\TP1-Git\HelloGit`, et avec le dépôt GitHub privé `Eljazou/HelloGit`. Les sorties complètes sont sur le PC, dans `Desktop\TP1-Git\journal-windows.txt`. Les commandes ont été lancées par script.
 - **Essais complémentaires** : réalisés sous Linux avec Git 2.43.0 et un dépôt distant local ([journal-commandes.txt](journal-commandes.txt)). Ils sont signalés par « sous Linux ».
 - **Partie 3** : réalisée avec Eclipse 4.37, EGit 7.4 et le dépôt GitHub privé `Eljazou/HelloGitEclipse`. Une partie des étapes a été faite en ligne de commande ; c'est précisé à chaque fois.
-- Les étapes marquées **[À faire sur le poste]** n'ont pas été exécutées. Leur réponse décrit le comportement attendu, à confirmer.
+- Les étapes marquées **[Non réalisé dans Eclipse]** n'ont pas été exécutées. Leur réponse s'appuie sur la documentation et le code source d'EGit (voir [Sources](#sources)).
 - Les adresses e-mail personnelles sont masquées en gris sur les captures.
 - Coquilles de l'énoncé corrigées : `git --version` (sans espace), `--list`, `--edit`, `--global` (deux tirets) et `user.name` (au lieu de `use.name`).
 
@@ -325,7 +325,7 @@ Le menu *Repository > Visualize All Branch History* ouvre `gitk`. Ici, la fenêt
 | Remotes | dépôts distants, dont `origin` |
 | Working Tree | fichiers du dossier de travail |
 
-**Q8-9. [À faire sur le poste]** Le nom et l'adresse se règlent dans *Preferences > Version Control (Team) > Git > Configuration*. EGit utilise le même `.gitconfig` que la ligne de commande, donc l'identité est déjà définie. La vue *Properties* montre la configuration propre au dépôt `HelloGit` :
+**Q8-9. [Non réalisé dans Eclipse]** La page est *Window > Preferences > Version Control (Team) > Git > Configuration*. Elle a trois onglets : *User Settings* (niveau global), *Repository Settings* (niveau local) et *System Settings* (niveau system). Dans *User Settings*, le bouton *Add Entry...* permet d'ajouter `user.name`, puis `user.email`, avec leur valeur. EGit utilise le même `.gitconfig` que la ligne de commande, donc l'identité est déjà définie. La vue *Properties* montre la configuration propre au dépôt `HelloGit` :
 
 ![Configuration du dépôt](captures/08-eclipse-properties-config-depot.png)
 
@@ -348,7 +348,9 @@ public class HelloGit {
 }
 ```
 
-**Q19-24.** Le projet se trouvait d'abord dans `workspace\HelloGitEclipse`. *Team > Share Project* déplace normalement le projet dans le dossier du dépôt cloné **[À faire sur le poste]**. Ici, il a été déplacé à la main dans `eclipse-repo\HelloGitEclipse`, puis importé dans Eclipse.
+**Q19-24.** Au départ, le projet se trouvait dans `workspace\HelloGitEclipse`. Il a été déplacé à la main dans `eclipse-repo\HelloGitEclipse`, puis importé dans Eclipse.
+
+**[Non réalisé dans Eclipse]** L'énoncé demande de passer par *Team > Share Project*. L'assistant *Configure Git Repository* fait alors choisir le dépôt et affiche, pour chaque projet, l'emplacement actuel (*Current Location*) et le nouvel emplacement (*Target Location*). Avec *Finish*, il déplace le projet dans le dossier du dépôt. Le projet n'est donc plus dans le *workspace*, mais Eclipse continue de l'afficher.
 
 **Q25.** Le projet affiche le nom du dépôt et la branche, `[eclipse-repo main]`. Le signe `>` indique des modifications non validées.
 
@@ -368,7 +370,7 @@ public class HelloGit {
 
 ![Après le commit](captures/11-eclipse-apres-commit.png)
 
-**Q32-33.** L'assistant de push propose d'envoyer `main` vers `origin`. EGit demande ensuite l'identifiant GitHub et un jeton d'accès. Sans eux, il répond `not authorized`. Le push a donc été fait en ligne de commande.
+**Q32-33.** L'assistant de push propose d'envoyer `main` vers `origin`. EGit demande ensuite l'identifiant GitHub et un jeton d'accès. Sans eux, il répond `not authorized`. Le push a donc été fait en ligne de commande. **[Non réalisé dans Eclipse]** Avec un jeton saisi à la place du mot de passe, *Team > Push to Upstream* envoie les commits directement et affiche une fenêtre de confirmation.
 
 ![Assistant de push](captures/12a-eclipse-assistant-push.png)
 
@@ -386,8 +388,19 @@ public class HelloGit {
 
 ![TestGit.java non validé](captures/13-eclipse-testgit-non-valide.png)
 
-## Reste à faire dans Eclipse
+## Étapes non réalisées dans Eclipse
 
-1. Q8-9 : ouvrir la page *Preferences > Version Control (Team) > Git > Configuration* et la capturer, adresse masquée.
-2. Q20-24 : utiliser *Team > Share Project* sur un projet et observer son déplacement.
-3. Q30 à Q33 : faire un commit et un push depuis Eclipse, avec un jeton d'accès.
+| Questions | Étape | Ce qui a été fait à la place |
+|---|---|---|
+| Q8-9 | Page *Preferences > Git > Configuration* | Identité définie dans les fichiers de configuration Git, vue *Properties* du dépôt |
+| Q12-15 | Clone par *Clone a Git repository* | `git clone` en ligne de commande, puis ajout du dépôt à la vue |
+| Q16-18 | Création du projet et de la classe | Fichiers créés hors d'Eclipse, puis importés |
+| Q20-24 | *Team > Share Project* | Projet déplacé à la main dans le dépôt, puis importé |
+| Q30 | Commit avec message | `git commit` en ligne de commande |
+| Q32-33 | Push depuis Eclipse | Assistant ouvert jusqu'à la demande d'identifiant, puis `git push` |
+
+## Sources
+
+- [EGit, guide utilisateur](https://github.com/eclipse-egit/egit/wiki/User-Guide)
+- [EGit, guide des tâches](https://help.eclipse.org/latest/topic/org.eclipse.egit.doc/help/EGit/User_Guide/Tasks.html) : push et signes affichés dans l'arborescence
+- [Code source d'EGit](https://github.com/eclipse-egit/egit) : `SharingWizard.java` et `uitext.properties`, pour le déplacement du projet et les libellés des fenêtres
