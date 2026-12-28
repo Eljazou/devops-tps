@@ -99,4 +99,12 @@ Adminer a été testé sur le port 18080, car un autre conteneur occupait 8080.
 clone du dépôt, création du `.env`, puis `docker compose up -d`. L'image a été téléchargée
 depuis Docker Hub, les quatre services sont `healthy` et `/salles` renvoie les trois salles.
 Le dépôt était encore privé et le clone a été fait avec un accès autorisé.
-Le test sur la machine du binôme n'a pas été fait.
+Le dépôt est public depuis le 28 décembre 2026.
+
+**Partage sur la machine du binôme : en attente** (binôme indisponible).
+
+| À relever | Résultat |
+|---|---|
+| Date et système | à compléter |
+| `docker compose ps` : quatre services `healthy` | à compléter |
+| `/salles` : trois salles affichées | à compléter |
